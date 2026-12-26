@@ -1,0 +1,26 @@
+{
+  "name": "БАЗА · SQL с нуля",
+  "short_name": "БАЗА SQL",
+  "description": "Практический курс из 24 глав. От первого запроса до защиты решения.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "background_color": "#faf9f4",
+  "theme_color": "#103d36",
+  "icons": [
+    {
+      "src": "./mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
