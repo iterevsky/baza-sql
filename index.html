@@ -947,9 +947,286 @@ main section:is(#s3,#s4,#s5,#s6){padding-top:14px}}
 #proof3 input[type=text]{display:block;max-width:300px;margin-top:5px}
 #fnStart a{display:flex;align-items:center;text-align:center;justify-content:center;grid-column:1/-1}
 #stats3 .pad{padding:12px}.r3{gap:18px}.book3 .row{gap:12px}
+</style><style>
+/* Читательская часть учебника */
+#global{gap:clamp(12px,1.9vw,32px);margin-left:clamp(8px,2.7vw,44px)}
+#intro{grid-template-columns:1.04fr 1fr;gap:5%;padding:clamp(32px,3.4vw,56px) 0}
+#intro h1{margin:14px 0;font-size:clamp(66px,7.2vw,97px)}
+#intro .homeLead{font-size:clamp(19px,1.64vw,24px);line-height:1.42;max-width:29em;margin:0 0 12px}
+#intro .zPromise{max-width:32em;font-size:17px;line-height:1.53;margin:0 0 23px;color:var(--muted)}
+#intro .example{overflow:hidden;padding:0;border-radius:24px;align-items:stretch}
+#intro .front{width:100%;max-width:none;background:none;box-shadow:none;border:0;display:flex;flex-direction:column}
+#intro .frontHead{background:none;color:var(--deep);padding:21px 7% 12px}
+#intro .frontHead small{color:var(--green);font-weight:600}
+#intro .paperpattern{background-color:#e4f0da;background-size:26px 26px;border:1px solid #123c3310;border-radius:inherit}
+#intro .paperpattern:after{width:70%;bottom:-20%;right:-30%;box-shadow:0 0 0 17px #4883480b,0 0 0 35px #4883480b,0 0 0 53px #4883480b}
+.dark #intro .paperpattern{background-color:#213f37}
+#intro #frontSwitch{order:2;background:var(--card);padding:0 16px;border-top:1px solid var(--line)}
+#intro #frontBody{order:1;padding:0 7%;flex:1;min-height:225px;background:none;position:relative}
+#intro .front>div[aria-live]{display:contents}
+#intro #frontText{order:3;background:var(--card);padding:15px 6% 0;min-height:65px;margin:0;font-size:15px}
+#intro #frontNext{order:4;background:var(--card);padding:8px 6% 17px;min-height:46px;margin:0;border-radius:0 0 20px 20px}
+#intro #frontBody .frontSlip{position:absolute;z-index:1;right:7%;top:7%;width:52%;padding:15px 17px 21px;transform:rotate(5deg);box-shadow:0 10px 20px #0c311419;font-size:clamp(13px,1.16vw,16px);border-radius:0}
+#intro #frontBody .frontSlip .row{gap:6px}
+#intro .zFruit{position:absolute;bottom:0;left:-2%;width:59%;max-height:93%;object-fit:contain;object-position:bottom;z-index:2;filter:drop-shadow(0 6px 6px #31492421);pointer-events:none}
+#intro .frontSlip .row:first-child{font-size:.87em;white-space:nowrap}
+#intro .frontSlip .row:last-child{padding-left:25%;font-size:1.08em}
+#intro .callrow{gap:5px 20px}
+#intro .callrow .go{gap:11px;padding:14px 20px}
+#intro .leadNote{font-size:14px;line-height:1.55;margin-top:12px}
+.zActions,.zFoot,.zTop,.zReadCount{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.zActions{margin-top:12px;border-top:1px solid var(--line);padding-top:5px}
+.zActions .textbutton,.zFoot .textbutton{font-size:14px;font-weight:540;min-height:40px;color:var(--muted)}
+.zActions .textbutton:hover,.zFoot .textbutton:hover,.zIndex a:hover,.zTop a:hover{color:var(--green);text-decoration:underline}
+.zActions .ui{width:17px;height:17px}
+#intro .textbutton{text-decoration:none}
+#intro .textbutton:hover{text-decoration:underline}
+.zOverview,.zRoute{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1.45fr);align-items:center;gap:6%;padding:42px 0;border-bottom:1px solid var(--line)}
+.zOverview h2,.zRoute h2{font-size:clamp(32px,3vw,43px);margin:8px 0 12px}
+.zOverview p,.zRoute p,.zGoal{color:var(--muted);line-height:1.56}
+.zOverview .zIndex,.zContents .zIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.zIndex a,.zTop a,.zRoute a,.zAdvance a:not(.prime){display:flex;align-items:center;gap:8px;font-size:15px;font-weight:580;text-decoration:none}
+.zIndex a{min-width:0;color:var(--ink);padding:14px 4px;gap:11px;line-height:1.35;border-bottom:1px solid var(--line)}
+.zIndex a .ui{margin-left:auto;width:16px;color:var(--green)}
+.zNo{color:var(--green);font:600 13px var(--mono);letter-spacing:.01em}
+.zReadCount{gap:9px;color:var(--green);font-size:14px;font-weight:550}
+.zReadCount progress{width:95px}
+.zRoute{padding:32px 4%;background:var(--tint);border:0;border-radius:20px;grid-template-columns:1fr 1.4fr;margin:8px 0 25px}
+.zRoute ol,.zSteps{padding:0;margin:0;list-style:none;counter-reset:method}
+.zRoute li,.zSteps li{position:relative;padding:5px 0 5px 44px;counter-increment:method}
+.zRoute li:before,.zSteps li:before{position:absolute;content:counter(method);font:600 15px/31px var(--mono);text-align:center;left:0;top:3px;width:31px;border-radius:50%;background:var(--card);color:var(--green)}
+.zGoal{max-width:800px}
+#outline .zStart+.fHome{border-top:1px solid var(--line)}
+.zContents{margin:0 0 20px}
+.zContents summary{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.zContents summary:after{content:'＋';font-size:18px}
+.zContents[open] summary:after{content:'−'}
+.zContents .zIndex{padding:0 17px 18px}
+#zeroView{max-width:1120px;margin:0 auto}
+.zTop{padding:19px 0;border-bottom:1px solid var(--line);color:var(--muted);justify-content:space-between;font-size:15px}
+.zLayout{display:grid;grid-template-columns:minmax(245px, .78fr) minmax(0, 2fr);gap:6%;margin:38px 0 48px}
+.zSide{align-self:start;position:sticky;top:98px;max-height:calc(100dvh - 115px);overflow:auto}
+.zSide details{margin:0;border:0;border-radius:0;background:none}
+.zSide summary{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+.zSide summary span{font-size:14px;font-weight:500}
+.zSide summary:after{content:'＋';margin-left:auto}
+.zSide [open] summary:after{content:'−'}
+.zSide .zIndex a{padding:13px 9px;font-weight:490}
+.zSide a[aria-current]{background:var(--tint);font-weight:700;color:var(--green);border-radius:7px}
+.zSide .zReadCount{justify-content:space-between;margin:18px 4px}
+.zArticle{max-width:735px;font-size:18px;line-height:1.66;min-width:0}
+.zArticle h1{font-size:clamp(42px,4.2vw,60px);line-height:1.07;margin:13px 0 23px;text-wrap:balance}
+.zArticle h2{font-size:clamp(30px,2.7vw,38px);line-height:1.15;margin:34px 0 14px;text-wrap:balance}
+.zLead{font:400 clamp(23px,2vw,29px)/1.41 var(--serif);letter-spacing:-.018em;color:var(--deep);margin:0 0 25px}
+.zArticle p{margin-bottom:16px}
+.zArticle p:last-child{margin-bottom:0}
+.zArticle code{color:var(--green);font-size:.94em;font-weight:600}
+.zArticle .sql-sample{line-height:1.6;font-size:18px}
+.zPair{display:grid;align-items:center;gap:26px;grid-template-columns:minmax(220px,.93fr) minmax(0,1.4fr);margin:24px 0}
+.zPair>div:last-child{font-size:17px;line-height:1.5}
+.zSlip{background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px #102a2606;padding:19px 20px 10px;font:15px/1.45 var(--mono);border-radius:6px}
+.zSlip .eye{font-size:12px;letter-spacing:0;display:block;border-bottom:1px dashed var(--line);padding-bottom:11px;margin-bottom:7px}
+.zSlip>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.zSlip>div:last-child{font-size:17px;border-top:1px dashed var(--line);margin:6px 0;padding:12px 0 3px}
+.zCalc,.zNote,.zFigure,.zTest{padding:23px 26px;border-radius:15px;background:var(--tint);margin:24px 0}
+.zCalc strong{font:550 clamp(26px,2.35vw,34px)/1.4 var(--serif);color:var(--deep);display:block;margin:6px 0 9px}
+.zNote p{margin:5px 0 0}
+.zNote .row{margin:14px 0 0}
+.zArticle .zFigure{background:var(--card);border:1px solid var(--line)}
+.zArticle .zFigure p,.zCalc p,.zNote p{font-size:17px;line-height:1.52}
+.zArticle .scroll table{margin:10px 0 16px;line-height:1.4}
+.zArticle th,.zArticle td{font-size:16px;padding:10px 11px;white-space:normal;overflow-wrap:normal}
+.zArticle th{background:var(--soft);color:var(--deep)}
+.zArticle th.lit{background:var(--tint)}
+.zFigure .eye+p,.zRun #zOutput:not(:empty){margin-top:14px}
+.zMap{margin:30px 0;border-bottom:1px solid var(--line)}
+.zMap>div{padding:19px 0;border-top:1px solid var(--line)}
+.zMap h2{font-size:28px;margin:5px 0 8px}
+.zSteps li:before{background:var(--tint);top:7px}
+.zDef dt{margin:18px 0 4px;font-weight:620}
+.zDef dd{margin:0}
+.zTest{background:var(--card);border:1px solid var(--line);margin-top:36px}
+.zTest h2{font:600 19px/1.45 Inter,'Segoe UI',Arial,sans-serif;letter-spacing:-.015em;margin:11px 0 14px}
+.zTest button{display:block;width:100%;text-align:left;margin-top:8px;font-weight:460;line-height:1.5;font-size:16px;padding:12px 16px}
+#zFeedback:not(:empty){margin:15px 0 0;font-size:16px;font-weight:540;line-height:1.55}
+.zRight{color:var(--green)}.zAgain{color:var(--amber)}
+.zAdvance{font-size:14px;color:var(--muted)}
+.zAdvance .row{margin:12px 0}
+.zAdvance small{text-align:right;font-size:14px}
+.zAdvance .go,.zFoot .go{font-size:16px;line-height:1.45;gap:9px;padding:13px 17px}
+.zFoot{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);font-size:14px;justify-content:space-between}
+.zFoot .go{font-size:14px;padding:8px 14px}
+#body .zManage{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.zManage button{color:var(--amber)}
+.zManage a{font-size:15px}
+@media (max-width:1120px){
+ #global{gap:14px;margin-left:10px}#global a{font-size:14px}
+ #intro .callrow{gap:8px 15px}#intro .callrow .go{padding:12px 14px;font-size:15px}
+ #intro #frontBody .frontSlip{padding:13px 12px 18px}#intro #frontBody{min-height:200px}
+ .zOverview{gap:4%;grid-template-columns:.8fr 1.6fr}
+ .zIndex a{font-size:14px;gap:8px}.zOverview .zIndex{column-gap:16px}
+}
+@media(max-width:960px){
+ #global{display:none}#menubtn{display:flex;align-items:center;gap:6px;min-height:40px;font-size:14px;padding:7px 11px}
+ #intro{gap:3%}#intro .homeLead{font-size:18px}#intro .zPromise{font-size:16px;margin-bottom:15px}
+ #intro #frontBody .frontSlip{width:58%;top:10%;right:5%;font-size:12px}
+ .zLayout{grid-template-columns:minmax(0,1fr);margin:14px auto 34px;max-width:740px;gap:20px}
+ .zSide{position:static;overflow:visible;max-height:none}
+ .zSide summary{background:var(--card);border:1px solid var(--line);padding:11px 14px;border-radius:10px}
+ .zSide [open] summary{border-radius:10px 10px 0 0}
+ .zSide .zReadCount{margin:8px 2px 0;font-size:13px;justify-content:flex-start}
+ .zSide .zReadCount progress{flex:1}
+ .zOverview,.zRoute{grid-template-columns:minmax(0,1fr);gap:14px;padding:25px 0}
+ .zRoute{padding:24px}
+ .zOverview .zIndex a{font-size:16px}
+}
+@media(max-width:760px){
+ #intro{grid-template-columns:minmax(0,1fr);gap:16px;padding:25px 0 20px}
+ #intro .homeCopy{max-width:none}
+ #intro h1{font-size:clamp(47px,14vw,67px);margin:10px 0 12px}
+ #intro .homeLead{max-width:100%;margin-bottom:9px}#intro .zPromise{max-width:none}
+ #intro .example{max-width:540px;width:100%;margin:auto;border-radius:18px}
+ #intro #frontBody{min-height:clamp(184px,48vw,245px)}
+ #intro .frontHead{padding:13px 6% 2px;font-size:15px}
+ #intro #frontText{min-height:0;font-size:14px;padding:12px 5% 4px}
+ #intro #frontNext{padding:6px 5% 12px}
+ #intro #frontBody .frontSlip{font-size:clamp(12px,3.1vw,15px);padding:9px 11px 14px;top:9%;right:6%;width:54%}
+ .zActions{margin-top:7px;padding-top:1px;gap:6px 18px}
+ #intro .callrow{gap:3px 14px}
+ #intro .leadNote{margin-top:5px;font-size:13px}
+ .zArticle{font-size:17px;line-height:1.56}
+ .zArticle h1{font-size:clamp(34px,7.5vw,44px);margin:10px 0 15px}
+ .zArticle h2{font-size:28px;margin-top:28px}
+ .zTest h2{font-size:17px;margin:10px 0}
+ .zLead{font-size:22px;margin-bottom:20px}
+ .zPair{grid-template-columns:1fr;gap:17px;margin:19px 0}
+ .zSlip{width:min(100%,310px);margin:auto}
+ .zNote,.zFigure,.zTest,.zCalc{padding:16px;margin:20px 0}
+ .zArticle .zFigure p,.zCalc p,.zNote p{font-size:16px}
+ .zTop{padding:11px 0;font-size:14px;gap:9px}
+ .zTop>span{display:none}
+ .zArticle td,.zArticle th{padding:9px 6px;font-size:14px}
+ .zArticle .sql-sample{font-size:16px}
+ .zSide .zIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ .zOverview .zIndex a{font-size:15px}
+ .zFoot,.zReadCount{gap:7px 15px}
+}
+@media(max-width:560px){
+ .zOverview .zIndex,.zSide .zIndex,.zContents .zIndex{grid-template-columns:minmax(0,1fr)}
+ .zIndex a,.zSide .zIndex a{padding:11px 4px;min-height:44px;font-size:15px}
+ .zRoute{padding:18px}.zRoute h2,.zOverview h2{font-size:31px}
+ .zAdvance .row{gap:10px}.zAdvance .go{font-size:14px;padding:12px 14px}
+ .zAdvance .row:has([data-znext="8"]){align-items:stretch;flex-direction:column}
+ .zAdvance .row:has([data-znext="8"]) a:first-child{min-height:40px}
+ .zAdvance .row:has([data-znext="8"]) a.go{font-size:15px}
+ .zTop a{font-size:14px}.zTest button{padding:11px 12px}
+ .zFoot{font-size:14px;gap:6px 12px}
+ .zArticle .zRun .row{gap:7px}.zArticle .zRun button{font-size:15px;padding:10px 11px}
+ .zActions button.textbutton{min-height:44px}
+}
+@media(max-width:390px){
+ #intro #frontBody .frontSlip{width:60%}#intro .frontSlip .row:first-child{font-size:10px}
+ #intro .frontSlip .row:last-child{padding-left:17%}
+ #intro .callrow .go{padding:12px 14px;font-size:15px}
+ .zActions{gap:5px 12px}.zActions .textbutton{font-size:14px}
+ .zArticle th,.zArticle td{font-size:13px;padding:8px 5px}
+ .zNote,.zFigure,.zTest,.zCalc{padding:13px}
+}
+@media print{
+ .zPaper{break-before:page;color:#14332c}.zPaper:first-of-type{break-before:auto}.zPaper h2{color:#14332c}
+ .zPaper .zFigure,.zPaper .zNote,.zPaper .zCalc,.zPaper .zSlip{break-inside:avoid}
+ .zPaper *{color:#14332c!important;background:white!important}.zPaper .zSlip>div{justify-content:flex-start;gap:30px}
+ .zPaper .zPair{grid-template-columns:1fr 2fr}.zPaper p{font-size:11pt!important}
+}
+
+#intro #frontBody .frontSlip{z-index:3;right:5%;top:4%;width:51%;padding-left:14px}
+#intro #frontBody .frontSlip .row:last-child{padding-left:0}
+#intro .zFruit{width:54%;left:0;max-height:70%}
+#intro .kicker{letter-spacing:.07em}
+#intro .textbutton:focus-visible{outline-offset:0}
+#intro #frontSwitch button:focus-visible{outline-offset:-4px}
+#intro #frontNext:focus-visible{outline-offset:-5px}
+.zSide .zIndex a:focus-visible{outline-offset:-2px}
+.zTop a,.zAdvance a:not(.prime){min-height:36px}
+.zArticle .zAdvance a:not(.prime){min-height:44px}
+.zArticle .zFigure>div.zStack td{font-variant-numeric:tabular-nums}
+@media(max-width:1120px){
+ #intro #frontBody .frontSlip{width:56%}
+ #intro .zFruit{width:52%}
+}
+@media(max-width:960px){
+ #intro #frontBody .frontSlip{width:57%;right:5%;top:8%}
+ #intro .kicker{font-size:12px;letter-spacing:.045em}
+ #intro .frontSlip .row:first-child{font-size:11px}
+}
+@media(max-width:760px){
+ #intro #frontBody .frontSlip{width:54%;top:9%;right:5%}
+ #intro .zFruit{width:53%;bottom:-2%}
+ #intro #frontBody{min-height:clamp(201px,51vw,264px)}
+ .zTop{padding:4px 0}.zTop a{min-height:44px}
+}
+@media(max-width:410px){
+ #intro #frontBody .frontSlip{width:59%;padding-left:10px}
+ #intro .frontSlip .row:first-child{font-size:10px}
+ #intro .kicker{font-size:11px;letter-spacing:.035em}
+ #intro .callrow{gap:3px 10px}
+ #intro .callrow .go{padding:12px 11px;font-size:14px;gap:7px}
+}
+@media(max-width:360px){
+ #intro .kicker{font-size:10.5px;letter-spacing:.01em;gap:6px}
+ #intro .callrow .textbutton{font-size:13px}
+ #intro .callrow .go{font-size:14px;padding:12px 10px;gap:6px}
+ #intro .homeLead{font-size:17px}
+ #intro #frontBody .frontSlip{width:60%;padding:8px 9px 14px;top:9%}
+ .zActions .textbutton{font-size:13px;gap:6px}
+}
+
+@media print{
+ #printout:has(.zPaper){font:10.6pt/1.3 Arial,sans-serif;color:#133833}
+ #printout:has(.zPaper)>h1{margin:0 0 8pt;font-size:20pt}
+ #printout .zPaper p,#printout .zPaper dd{font:inherit!important;margin:0 0 5pt;orphans:2;widows:2}
+ #printout .zPaper h2,#printout .zPaper h3{font-size:14pt;line-height:1.15;margin:9pt 0 4pt;break-after:avoid}
+ #printout .zPaper>h2:first-child{font-size:19pt;border-bottom:1pt solid #206451;padding-bottom:6pt;margin:0 0 8pt}
+ #printout .zPaper .zLead{font:12pt/1.23 Georgia,serif!important}
+ #printout .zPaper .eye{font-size:8.5pt}
+ #printout .zPaper :is(.zSteps,.zMap,table,pre,.zPair,aside,dl,details){margin:5pt 0}
+ #printout .zPaper :is(.zMap>div,.zNote,.zFigure,.zCalc,.zSlip,aside,pre){padding:5pt 7pt;margin:5pt 0;border:1px solid #abc1b7;box-shadow:none;border-radius:0}
+ #printout .zPaper .zMap>div{border-width:1px 0 0;padding:4pt 0 0;break-inside:avoid}
+ #printout .zPaper .zSteps li{padding:1pt 0 1pt 22pt;margin:1pt 0}
+ #printout .zPaper .zSteps li:before{font-size:10pt;top:0;line-height:14pt;width:14pt;color:#1a5240}
+ #printout .zPaper .zMap h2{margin:2pt 0}
+ #printout .zPaper :is(td,th){padding:3pt 5pt;line-height:1.22}
+ #printout .zPaper :is(pre,.zSlip){font-size:10pt}
+ #printout .zPaper .zCalc strong{font-size:14pt;margin:3pt 0}
+ #printout .zPaper .zDef dt{margin:6pt 0 1pt}
+ #printout .zPaper .zNote>div:empty{display:none}
+ #printout .zPaper summary{font-size:10pt;padding:3pt 8pt}
+ #printout .zPaper .pad{padding:0 8pt 2pt}
+ #printout .zPaper .zSlip div{margin:2pt 0;padding:1pt 0}
+ #printout .zPaper a{text-decoration:none}
+}
+
+.sqlResetBox{padding:1px 0 6px}
+.sqlResetBox h2{margin:14px 0 10px;font-size:clamp(25px,4vw,34px)}
+.sqlResetBox p{font-size:16px;line-height:1.47;margin:9px 0 14px}
+.sqlResetBox h2 label{font:inherit}
+#sqlResetScope{display:block;width:100%;min-height:46px;margin:6px 0 12px;font-size:16px;text-overflow:ellipsis}
+#sqlResetWarning{background:var(--gold);color:var(--ink);padding:14px 16px;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;margin:15px 0}
+#sqlResetWarning p{margin:6px 0 0}#sqlResetWarning strong{color:var(--amber)}
+.sqlResetBox .sqlResetCheck{display:flex;align-items:center;gap:12px;min-height:48px;margin:10px 0 13px;cursor:pointer}
+#sqlResetAcknowledge{flex:none;min-height:0;width:22px;height:22px;accent-color:var(--green);padding:0;margin:0}
+#sqlResetApply{background:#9b3124;color:white;border-color:#9b3124}
+#sqlResetApply:hover:not(:disabled){background:#7e281d}
+#sqlResetApply:disabled{background:var(--soft);color:var(--muted);border-color:var(--line);opacity:1;cursor:not-allowed}
+#sqlResetMessage{color:var(--amber)}#sqlResetSaved{font-size:14px}
+.sqlResetBox p:empty{display:none}
+.sqlResetDone{background:var(--tint);color:var(--ink);border-radius:12px;margin:12px auto;padding:10px 15px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:16px}
+.sqlResetDone button{flex:none}
+@media(max-width:510px){.sqlResetBox .row{display:grid;gap:9px}.sqlResetBox button{width:100%}.sqlResetDone{display:block}.sqlResetDone button{display:block;margin-top:9px}.sqlResetBox p{font-size:15px}}
+@media(max-width:380px){#panel:has(.sqlResetBox)>.row{gap:4px;font-size:14px}#panel:has(.sqlResetBox) #close{padding:8px;font-size:14px}}
 </style></head>
 <body><noscript>Скачайте файл учебника и откройте его в современном браузере с включённым JavaScript. В окне предварительного просмотра тренажёр может быть недоступен.</noscript><header class="siteHeader"><div class="wide header"><a href="#home" class="brand" aria-label="БАЗА SQL, на главную"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#dcfa9c" d="M0 2H26V7H0ZM0 11H18V16H0ZM0 20H26V25H0Z"/></svg>БАЗА <span>SQL</span></a>
-<div id="global" role="navigation" aria-label="Главное меню"><a href="#home">Главная</a><a href="#course">Оглавление</a><a href="#functions">Функции</a><a href="#dictionary">Словарь</a><a href="#free">Редактор</a></div>
+<div id="global" role="navigation" aria-label="Главное меню"><a href="#home">Главная</a><a href="#intro-1">Введение</a><a href="#course">Оглавление</a><a href="#functions">Функции</a><a href="#dictionary">Словарь</a><a href="#free">Редактор</a></div>
 <div class="siteTools"><button id="log" aria-label="Журнал работы и сохранение"><i data-icon="log"></i><span>Журнал</span></button><button id="theme" aria-label="Сменить тему"></button><button id="menubtn" aria-haspopup="dialog"><i data-icon="menu"></i>Меню</button></div></div></header>
 <div id="local" hidden><div class="wide"><nav id="nav" aria-label="Этапы первой главы"></nav><div id="small"><label for="toc">Глава 01</label><select id="toc" aria-label="Этапы первой главы"></select></div></div></div>
 <div class="wide"><div id="warning" role="status" hidden></div></div>
@@ -957,20 +1234,22 @@ main section:is(#s3,#s4,#s5,#s6){padding-top:14px}}
 <div id="homeView" class="view" hidden>
 <div id="intro">
 <div class="homeCopy">
-<div class="kicker"><i data-icon="open"></i> Интерактивный учебник · 24 главы · 3.0.0</div>
+<div class="kicker"><i data-icon="open"></i> Введение · 24 главы · выпускная работа</div>
 <h1>SQL <em>с нуля</em></h1>
-<p class="homeLead">SQL — язык, на котором задают вопросы данным. Начнём с покупки за 150 ₽. Уже в первой главе вы сами напишете запрос и проверите ответ.</p>
+<p class="homeLead">SQL — язык для работы с базами данных. Как узнать, сколько выручил каждый магазин за смену?</p>
+<p class="zPromise">Начнём с одного чека и напишем первый запрос. К концу курса Вы сможете собрать отчёт из нескольких таблиц, найти ошибку в расчётах и обосновать решение для магазина.</p>
 <div id="topCTA"></div>
 </div>
 <div class="example">
 <div class="paperpattern" aria-hidden="true"></div>
 <div class="sample front">
-<div class="frontHead"><span>От покупки к ответу</span><small>Пример</small></div>
+<div class="frontHead"><span>Одна покупка</span><small>Пример</small></div>
 <div id="frontSwitch" role="group" aria-label="Этапы примера"><button>Чек</button><button>Таблица</button><button>Запрос</button><button>Ответ</button></div>
 <div aria-live="polite"><div id="frontBody"></div><div id="frontText"></div></div>
 <button id="frontNext"></button></div></div></div>
 <div id="outline"></div>
 </div>
+<div id="zeroView" class="view" hidden></div>
 <div id="fView" class="view" hidden></div>
 <div id="courseView" class="view subpage" hidden></div>
 <div id="dictionaryView" class="view subpage" hidden></div>
@@ -1057,7 +1336,7 @@ FROM receipts;</pre></div></details>
 </div></section>
 <section id="s3" hidden></section><section id="s4" hidden></section><section id="s5" hidden></section><section id="s6" hidden></section>
 <div id="pager" class="row between"></div></main>
-<footer class="wide"><span>БАЗА &nbsp; / &nbsp; SQL · 3.0.0</span><button id="refs">Источники и печать</button><span id="status"></span></footer>
+<footer class="wide"><span>БАЗА &nbsp; / &nbsp; SQL · 3.1.0</span><button id="refs">Источники и печать</button><span id="status"></span></footer>
 <dialog id="panel" aria-labelledby="panelName"><div class="row between"><b id="panelName"></b><button id="close">Закрыть ×</button></div><div id="body"></div></dialog>
 <template id="materials"><h2>Материалы курса</h2>
 <p>Данные и учебные ситуации вымышлены. Печать доступна внутри главы. В главе 20 два сеанса смоделированы. Для опыта с независимыми подключениями понадобится учебный сервер. Теория и тренажёр доступны без интернета. Для перехода к первоисточникам нужна сеть.</p>
@@ -1837,7 +2116,14 @@ function answered(t){return !t.diagnosis||state.quiz['why_'+t.id]?.at(-1)===t.di
 function classTask(t){return t.id==='blank'||solo.includes(t.id)||extraID(t.id)}
 let jumpTo=0;
 
+ function validIntro(o){
+  if(o===undefined)return true;
+  const ok=x=>Number.isInteger(x)&&x>=1&&x<=8;
+  return !!o&&o.constructor===Object&&ok(o.last)&&Array.isArray(o.read)&&o.read.every(ok)&&new Set(o.read).size===o.read.length&&o.answers?.constructor===Object&&Object.entries(o.answers).every(([n,i])=>/^[1-8]$/.test(n)&&Number.isInteger(i)&&i>=0&&i<(n==='2'||n==='3'||n==='5'?3:2))
+ }
+
 function valid(o){
+ if(!validIntro(o?.introduction))return false;
  if(o?.projection!==undefined){
   const x=o.projection;
   if(!x||typeof x.ok!=='boolean'||!Array.isArray(x.chosen)||x.chosen.length>2||new Set(x.chosen).size!==x.chosen.length||x.chosen.some(c=>!receipt.cols.includes(c)))return false
@@ -1966,6 +2252,7 @@ try{const z=JSON.parse(readLocal(placeKey));if(Number.isInteger(z?.page)&&z.page
 let previewing=false,nextPreview=false;
 if(!cursor&&(Object.keys(state.items).length||Object.keys(state.quiz).length||state.page>1))cursor={page:state.page,y:0,task:state.sub[state.page]};
 function recordPlace(){
+ if(!sqlPositionWritable())return;
  if(previewing||page<1||page>6||view!=='chapter'||conflict)return;
  let anchor=null,off=0;
  for(const sel of ['#introquiz','#theoryquiz','#projection','#lab','#sql','#result','#why','#toolbox']){
@@ -2079,6 +2366,9 @@ function show(){
  previewing=nextPreview;nextPreview=false;
  page=/^[1-6]$/.test(hash)?Number(hash):0;
  $('#fView').innerHTML='';const nowCourse=academy.current(),tool=['cards','free','functions','practice','retail'].includes(hash);view=tool||nowCourse?'f':page?'chapter':['dictionary','course'].includes(hash)?hash:'home';
+ const zn=/^intro-([1-8])$/.exec(hash);
+ if(zn)view='zero';
+ if(!zn)$('#zeroView').replaceChildren();
  const earlier=historyPlaces.get(history.state?.lesson);
  if(page&&!history.state?.lesson){try{history.replaceState({lesson:Date.now()+'-'+Math.random()},'')}catch{}}
  turn++;window.stopLessonSQL();active='';
@@ -2086,7 +2376,7 @@ function show(){
  all('main>.view').forEach(d=>d.hidden=d.id!==view+'View');
  $('#pager').hidden=$('#local').hidden=$('#crumbs').hidden=!page;
  document.body.dataset.view=view;
- all('#global a').forEach(a=>{const yes=a.getAttribute('href')==='#'+(nowCourse?'course':tool?hash:view);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ all('#global a').forEach(a=>{const yes=a.getAttribute('href')==='#'+(zn?'intro-1':nowCourse?'course':tool?hash:view);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title='БАЗА · SQL — '+(page?paths[page-1]:view==='course'?'Программа':view==='dictionary'?'Словарь':'Учебник с нуля');
  const restore=page&&jumpBack&&cursor?.page===page?{...cursor}:page&&earlier?.page===page?{...earlier}:null;jumpBack=false;
  if(page){
@@ -2094,8 +2384,8 @@ function show(){
   if(restore?.task&&Object.hasOwn(tasks,restore.task))state.sub[page]=restore.task;
   if(page>=3)exercisePage();
   nav()
- }else if(hash==='practice'){academy.mixed3()}else if(hash==='retail'){academy.portal3()}else if(tool){hash==='cards'?academy.recite():hash==='functions'?academy.showFunctions():academy.freePractice();document.title=({functions:'Функции',cards:'Карточки',free:'Редактор'})[hash]+' · БАЗА SQL'}else if(nowCourse){academy.mount(...nowCourse)}else if(view==='home'){home();academy.onHome()}
- else if(view==='course'){academy.list()}
+ }else if(hash==='practice'){academy.mixed3()}else if(hash==='retail'){academy.portal3()}else if(tool){hash==='cards'?academy.recite():hash==='functions'?academy.showFunctions():academy.freePractice();document.title=({functions:'Функции',cards:'Карточки',free:'Редактор'})[hash]+' · БАЗА SQL'}else if(nowCourse){academy.mount(...nowCourse)}else if(zn){zeroBook.viewLesson(+zn[1])}else if(view==='home'){home();academy.onHome();zeroBook.home()}
+ else if(view==='course'){academy.list();zeroBook.toc()}
  else{dictionary()}
  $('#main').focus({preventScroll:true});
  let y=restore?.y||0;
@@ -2552,30 +2842,29 @@ function showLog(){
   ${xs.map((z,j)=>`<p>${j+1}. ${T(z.at)} · ${z.ok?'Совпало':'Расхождение'} · помощь ${esc(z.help)}</p><pre class="sql-sample">${colourSQL(z.sql,t.spec)}</pre>`).join('')}</div></details>`
  }).join('');
  const caption=['Смысл строки','Устройство запроса','Работа с чеками','Запрос с чистого листа','Решение без подсказки','Пять повторений'];
- modal('Журнал работы',`<h2>Первая глава</h2><p>Первый прогноз сохраняется отдельно. Можно исправлять ошибки самостоятельно. Подсказки учитываются в зачёте пятого шага. Письменные заметки остаются для самопроверки.</p>
+ modal('Журнал работы',`<div class="zManage"><a href="#intro-8">Как управлять записями</a><button type="button" data-sql-reset>Сбросить прогресс</button></div><p class="minor">Введение · прочитано ${state.introduction?.read.length||0} из 8 разделов. Отметки ведутся отдельно от 24 глав.</p><h2>Первая глава</h2><p>Первый прогноз сохраняется отдельно. Можно исправлять ошибки самостоятельно. Подсказки учитываются в зачёте пятого шага. Письменные заметки остаются для самопроверки.</p>
  <div class="track">${caption.map((v,i)=>`<div>${passedPage(i+1)?'✓':'○'} ${v}</div>`).join('')}</div><p>${state.start?'Начало отсчёта — '+T(state.start):'Отсчёт до повторения начнётся после завершения одной задачи на шаге 5.'}</p>
- <h3>Как сохранить работу</h3><p>Записи остаются в этом браузере, если он позволяет хранение для локального файла. При перемещении файла, смене браузера и очистке данных они могут пропасть. Для переноса нажмите «Скачать копию». В новом файле откройте «Журнал» и нажмите «Восстановить из копии». В копию входят запросы и заметки.</p>
+ <h3>Как сохранить работу</h3><p>Записи остаются в этом браузере, если он позволяет хранение для локального файла. При перемещении файла, смене браузера и очистке данных они могут пропасть. Для переноса нажмите «Скачать копию». В новом файле откройте «Журнал» и нажмите «Восстановить из копии». В копию входят записи введения, запросы, отметки и заметки. Загруженный файл CSV, запрос к нему и временные черновики опытов в карточках функций сохраняйте отдельно.</p>
  <div class="row"><button class="prime" id="download">Скачать копию</button><button id="load">Восстановить из копии</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="stateMsg" role="status"></p>
  ${academy.log()}<h3>Глава 01 · попытки</h3>${log||'<p>Пока нет запусков.</p>'}
  <details><summary>Ответы на вопросы</summary><div class="pad">${Object.entries(state.quiz).map(([k,res])=>{const id=k.slice(4);const t=Object.hasOwn(tasks,id)?tasks[id]:null;const q=quizzes[k]||t?.why||t?.diagnosis;return Array.isArray(q)?'<p><b>'+esc(q[0])+'</b><br>'+res.map(v=>v===q[3]?'✓ верно':'× ещё раз').join(' → ')+'</p>':''}).join('')||'Ответов ещё нет.'}</div></details>`);
- on('#download',()=>{
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='БАЗА_SQL_Журнал_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
- });
+ on('#download',downloadSQLJournal);
  on('#load',()=>$('#file').click());
  $('#file').onchange=async ev=>{
   const f=ev.target.files[0];if(!f)return;
   try{
-   if(f.size>8e6)throw Error();
+   if(f.size>64e6)throw Error();
    const value=JSON.parse(await f.text());
    if(!valid(value))throw Error();
    if(conflict){$('#stateMsg').textContent='Перед восстановлением скачайте текущую копию и обновите страницу.';return}
    if(!confirm('Заменить текущие записи данными из копии? Перед заменой можно отменить и скачать текущий журнал.'))return;
-   state=upgrade(value);extras().forEach(k=>ids.add(k));$('#panel').close();cursor=null;historyPlaces.clear();page=0;view='home';save();staticQ();history.replaceState(null,'','#'+(state.course?.last||state.page));show();
+   restoreSQLJournal(upgrade(value));
   }catch{$('#stateMsg').textContent='Не удалось прочитать копию курса. Выберите JSON из журнала.'}
  }
 }
 on('#log',showLog);
 function printpage(){
+ if(view==='zero')return zeroBook.print();
  if(view==='f'&&academy.current())return academy.print();if(!page){$('#printout').innerHTML='<h1>БАЗА · SQL с нуля</h1>'+courseMap.map(([,n,t,,q])=>'<h2>'+n+' · '+esc(t)+'</h2><p>'+esc(q)+'</p>').join('');return}
  const overview=['Что означает одна строка?','От журнала к запросу'];
  $('#printout').innerHTML=`<div class="eye">БАЗА • SQL / Глава 01</div><h1>От чека к первому запросу</h1>${retailGuide(1)}<p>В журнале чеков одна строка описывает чек. В журнале позиций она описывает позицию чека. Прежде чем считать строки, назовите одно событие, которое представляет каждая из них.</p>
@@ -2588,7 +2877,7 @@ function printpage(){
  <h2>С чистого листа</h2><p>Закройте образец и выведите сначала сумму, затем магазин каждого чека. Какие два номера дали одинаковую пару?</p><h2>Самостоятельная задача</h2><p>${tasks.ship.goal} Источник — deliveries.</p>${table(tasks.ship.spec.cols,tasks.ship.spec.sets[0],[],tasks.ship.labels)}
  <p>Предскажите имена столбцов и число строк. Запишите SQL и проверьте данные поставки № 22 вручную. Какие события выглядят одинаково? Можно ли восстановить ворота склада по результату?</p><p>Для отложенной проверки откройте шаг 6 через сутки после завершения задачи на шаге 5.</p>`
 }
-on('#refs',()=>{modal('О курсе и печать',$('#materials').innerHTML);$('#print').hidden=!page&&!academy.current();on('#print',()=>{$('#panel').close();window.print()})});
+on('#refs',()=>{modal('О курсе и печать',$('#materials').innerHTML);$('#print').hidden=view!=='zero'&&!page&&!academy.current();on('#print',()=>{$('#panel').close();window.print()})});
 
 const pathsIcon={
  log:'<path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5V3Zm-2 5h4m-4 8h4m4-8h5m-5 4h5m-5 4h3"/>',
@@ -2620,10 +2909,11 @@ function theme(){document.documentElement.classList.toggle('dark',dark);$('#them
 on('#theme',()=>{dark=!dark;theme();try{localStorage.setItem(key+'-theme',dark?'dark':'light')}catch{}});theme();
 const nudge=()=>!state.start?'После самостоятельной работы откроется расписание. Первая проверка — через сутки.':nextDay()<0?'Пять повторений завершены. Можно ещё раз потренироваться.':dueNow()?'Время проверить навык на незнакомой таблице.':'Следующее задание откроется '+T(due(nextDay()))+'.';
 function startAction(){
+ if(!zeroBook.active())return zeroBook.primary();
  const gap=[1,2,3,4,5].find(n=>!passedPage(n));
  if(cursor&&gap&&gap<cursor.page&&passedPage(cursor.page)&&!dueNow())return `<a class="prime go" href="#${gap}" data-missing>Завершить шаг ${gap} ${icon('forward')}</a>`;
  const next=dueNow()?6:cursor?.page||1;
- return `<a class="prime go" href="#${next}" ${cursor&&!dueNow()?'data-resume':''}>${dueNow()?'Перейти к повторению':cursor?'Продолжить':'Начать с нуля'} ${icon('forward')}</a>`
+ return `<a class="prime go" href="#${next}" ${cursor&&!dueNow()?'data-resume':''}>${dueNow()?'Перейти к повторению':cursor?'Продолжить':'Начать главу 01'} ${icon('forward')}</a>`
 }
 function stageCards(){
  let dn=stepsDone();
@@ -2644,17 +2934,17 @@ function home(){
  
 }
 function guide(){
- modal('Как заниматься',`<h2>Как устроен курс</h2><p>Начните с кнопки «Начать с нуля». На первом экране пример можно пролистать от чека до ответа. В программе 24 главы и выпускная работа. После первой в каждой есть разбор, готовый пример, изменение, поиск ошибки, самостоятельное задание и вывод. После запусков отвечайте на вопросы. Для повторения оставьте дополнительную задачу на следующий день. Прогресс и черновики сохраняются в журнале.</p><h3>Начните с чека № 101</h3>
+ modal('Как заниматься',`<h2>Как устроен курс</h2><p>Если Вы впервые открыли учебник, начните с <a href="#intro-1">введения</a>. Там восемь разделов, готовый запрос для запуска и примеры с ручной проверкой. На главной пример можно пролистать от чека до ответа. В программе 24 главы и выпускная работа. После первой в каждой есть разбор, готовый пример, изменение, поиск ошибки, самостоятельное задание и вывод. После запусков отвечайте на вопросы. Для повторения оставьте дополнительную задачу на следующий день. Прогресс и черновики сохраняются в журнале.</p><h3>Начните с чека № 101</h3>
  <ol class="how"><li><b>Найдите покупку.</b> Сложите цены товаров. Сравните строки журнала чеков и журнала позиций.</li>
  <li><b>Выберите столбцы.</b> Посмотрите, как превратить просьбу на русском в запрос. Нажмите на любое слово или знак для объяснения.</li>
  <li><b>Запустите пример.</b> В ответе нажмите на сумму чека № 101. Затем замените один столбец. Перед запуском можно предположить, сколько будет строк.</li>
  <li><b>Потренируйтесь.</b> Разберите три ошибки. В задании «С чистого листа» самостоятельно запишите запрос по тем же чекам.</li>
  <li><b>Решите новую задачу.</b> Для зачёта выполните один вариант без подсказок. Найдите два номера, давшие одинаковую пару, и ответьте на вопрос. Исправлять собственные ошибки можно. После подсказки выберите другой вариант или создайте новый.</li></ol>
  <p>Чтобы вернуться, откройте тот же файл в том же браузере. После первой решённой задачи пятого шага начнётся отсчёт до повторения. Первая проверка откроется через сутки.</p>
- <p>Во вкладке «Функции» изучайте названия и проверяйте применение. Для свободной практики откройте «Редактор», для запоминания команд — «Словарь» и «Карточки команд». На телефоне эти разделы есть в меню. Для переноса прогресса откройте «Журнал» и скачайте копию. В новом файле выберите «Журнал» → «Восстановить из копии».</p>${academy.choose()}`)
+ <p>Во вкладке «Функции» изучайте названия и проверяйте применение. Для свободной практики откройте «Редактор», для запоминания команд — «Словарь» и «Карточки команд». На телефоне эти разделы есть в меню. Для переноса прогресса откройте «Журнал» и скачайте копию. В новом файле выберите «Журнал» → «Восстановить из копии». Для удаления записей в журнале есть отдельная кнопка «Сбросить прогресс».</p>${academy.choose()}`)
 }
 
-on('#menubtn',()=>modal('Меню',`<div class="drawer"><a href="#home">${icon('home')} Главная</a><a href="#course">${icon('list')} Оглавление</a><a href="#functions">${icon("code")} Функции и тренировка</a><a href="#dictionary">${icon('open')} Словарь</a><a href="#cards">${icon("repeat")} Карточки команд</a><a href="#free">${icon("terminal")} Свободный редактор</a><button id="mLog">${icon('log')} Журнал и сохранение</button><button id="mGuide">${icon('info')} Как заниматься</button><a href="#6">${icon('repeat')} Повторение</a></div>`));
+on('#menubtn',()=>modal('Меню',`<div class="drawer"><a href="#home">${icon('home')} Главная</a><a href="#intro-1">${icon('open')} Введение в SQL</a><a href="#course">${icon('list')} Оглавление</a><a href="#functions">${icon("code")} Функции и тренировка</a><a href="#dictionary">${icon('open')} Словарь</a><a href="#cards">${icon("repeat")} Карточки команд</a><a href="#free">${icon("terminal")} Свободный редактор</a><button id="mLog">${icon('log')} Журнал и сохранение</button><button type="button" data-sql-reset>${icon("repeat")} Сбросить прогресс</button><button id="mGuide">${icon('info')} Как заниматься</button><a href="#6">${icon('repeat')} Повторение</a></div>`));
 $('#body').addEventListener('click',e=>{if(e.target.closest('#mLog')){$('#panel').close();showLog()}if(e.target.closest('#mGuide')){$('#panel').close();guide()}});
 const glossary=[
  ['SQL','Язык, на котором формулируют запросы к базе данных. Произносится «эс-кью-эл».',2],
@@ -3466,6 +3756,7 @@ function positionShape21(){
  return all('#fContent details').map(e=>e.id||e.firstElementChild?.textContent?.trim().slice(0,48)||'').join('|')
 }
 function rememberPosition(){
+ if(!sqlPositionWritable())return;
  if(!readRoute||conflict||!$('#fContent'))return;
  const open=all('#fContent details').flatMap((e,i)=>e.open?[i]:[]);
  const data={shape:positionShape21(),y:scrollY,route:readRoute,open,inner:$('#sql')?.scrollTop||0,tables:all('#fContent .scroll').map(e=>[e.scrollLeft,e.scrollTop])};
@@ -5012,13 +5303,15 @@ function heroMini(){
  table(['Номер','Магазин','Сумма, ₽'],receiptRows),
  '<div class="frontSQL">'+pre(right,receipt)+'</div>',
  table(['Номер','Сумма, ₽'],answers(tasks.model))];
- const notes=['В чеке два товара. Касса сложила 90 и 60 рублей.','Каждая строка — один чек. Найдите № 101 и его сумму.','Покажи номер и сумму каждого чека. Переписывать команду пока не нужно.','Выбрали два столбца. Все три покупки остались в ответе.'];
+ const notes=['Два товара, одна покупка. Касса сложила 90 и 60 ₽. Посмотрите, как она записала итог.','Каждая строка — один чек. Найдите № 101 и его сумму.','Покажи номер и сумму каждого чека. Переписывать команду пока не нужно.','Выбрали два столбца. Все три покупки остались в ответе.'];
  const names=['Чек','Таблица','Запрос','Ответ'];
  const buttons=Array.from(controls.querySelectorAll('button'));
  let at=0;
  function draw(i){
   at=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-  out.innerHTML=demo()[i];$('#frontText').textContent=notes[i];
+  out.innerHTML=demo()[i];
+  if(i===0){const fruit=$('#s1 .still img').cloneNode(false);fruit.className='zFruit';fruit.alt='';fruit.removeAttribute('id');out.prepend(fruit)}
+  $('#intro .frontHead span').textContent=['Одна покупка','Три чека за смену','Просьба к базе','Ответ базы'][i];$('#frontText').textContent=notes[i];
   if([1,3].includes(i))out.querySelector('tbody tr').className='sceneHighlight';
   $('#frontNext').innerHTML=(['Как записала касса','Как спросить у базы','Показать ответ','Вернуться к чеку'][i])+' '+icon(i===3?'repeat':'forward')
  }
@@ -5932,6 +6225,422 @@ academy.appendGlossary();
  $('#theoryquiz').previousElementSibling.insertAdjacentHTML('beforebegin','<aside><b>Другая смена.</b> В следующем примере такие же заголовки, но в журнале чеки № 51–53. Найдите их номера до запуска. В самостоятельной задаче добавится № 54.</aside>'+retailGuide(1)+'<p><b>Возвращаемся к чекам № 101–103.</b> В следующих вопросах снова нужны номер и сумма.</p>');
  $('#introquiz').before(academy.addRuleHelp(1));$('#theoryquiz').before(academy.addRuleHelp(1));
 
+
+
+// Введение хранится отдельно от заданий и зачётов глав 01–24.
+const zeroBook = (() => {
+ const names = ['Что такое данные','От листа Excel к базе данных','Кто хранит данные и кто отвечает','Как прочитать первый запрос','Как аналитик проверяет отчёт','Чему Вы научитесь за 24 главы','Как заниматься и проверять себя','Как устроен учебник'];
+ const short = ['Данные и их смысл','От Excel к базе','База данных и СУБД','Язык SQL','Работа аналитика','Программа курса','Методика занятий','Журнал и навигация'];
+ const unit = n=>'00.'+n;
+ const receipts = (names=['Чек','Магазин','Сумма, ₽'],rows=receipt.sets[0],hi=[])=>table(names,rows,hi);
+ const slip = `<div class="zSlip"><span class="eye">Магазин «Север» · Чек № 101</span><div><span>Бананы</span><b>90 ₽</b></div><div><span>Яблоки</span><b>60 ₽</b></div><div><b>К оплате</b><b>150 ₽</b></div></div>`;
+ const code=s=>'<pre class="sql-sample">'+colourSQL(s,receipt)+'</pre>';
+ const figures = [
+  ['01–04','Получить нужные строки','Выберите чеки от 150 ₽ включительно и покажите два самых крупных. Вы сможете объяснить, что делать при равных суммах и когда повторы нужно сохранить.'],
+  ['05–09','Посчитать показатели','Сопоставьте выручку с себестоимостью. Вы научитесь считать прибыль и маржу, объединять покупки по магазинам и проверять, какие суммы попали в среднее.'],
+  ['10–14','Связать таблицы','Добавьте к продажам справочник магазинов. Вы найдёте точки без продаж и заметите, если после соединения одна и та же сумма попала в отчёт дважды.'],
+  ['15–17','Подготовить первый отчёт','Выберите продажи за месяц и подберите цену, действовавшую на дату каждой покупки. Передайте руководителю расчёт, сверку и перечень исключений.'],
+  ['18–24','Обосновать решение','Сравните дни и товары, изучите, как база выполняет запрос, оцените запасы и эффект акции. Вы научитесь объяснять выбор показателя и границы вывода.']
+ ];
+ const blocks = [
+  ()=>`<p class="zLead">Покупатель положил на кассу бананы и яблоки. Кассир назвал сумму, покупатель заплатил и ушёл. Что магазин сможет узнать об этой покупке завтра?</p>
+  <div class="zPair">${slip}<div><p>Бананы стоили 90 ₽, яблоки — 60 ₽. Складываем эти суммы и получаем <b>90 + 60 = 150 ₽</b>.</p><p>Сколько было покупок? Одна. А сколько разных товаров оплатили? Два. Каждую отдельную запись о товаре в чеке называют <b>позицией</b>.</p></div></div>
+  <h2>Что осталось после покупки</h2>
+  <p>Номер 101, название «Север» и сумма 150 ₽ — <b>данные</b>, то есть сведения, которые мы записали и можем использовать снова. Само по себе число 150 мало о чём говорит. Это могли быть рубли, граммы или номер магазина. Нужны название величины и единица измерения.</p>
+  <p>К концу смены у нас три чека. Первый на 150 ₽, второй на 90 ₽, третий на 150 ₽. Сложим суммы всех покупок и получим <b>выручку</b> за смену. В этом примере все покупки оплачены и возвратов не было.</p>
+  <div class="zCalc"><small>Три покупки за смену</small><strong>150 + 90 + 150 = 390 ₽</strong><p>Чтобы получить среднюю сумму покупки, делим выручку на число чеков. Получается 390 ÷ 3 = <b>130 ₽</b>.</p></div>
+  <h2>Как рождается вывод</h2>
+  <p>«Средняя покупка составила 130 ₽» — результат расчёта. «Сегодня покупатели стали тратить больше» — уже сравнение. Чтобы подтвердить его, понадобятся чеки за другой сопоставимый день. Иначе слово «больше» повиснет в воздухе.</p>
+  <p>Так начинается анализ. Сформулируйте вопрос, выясните, какие записи у Вас есть, выполните расчёт и проверьте, какой вывод он позволяет сделать. На трёх чеках всё видно глазами. Дальше разберёмся, как поступить с тысячами покупок.</p>`,
+  ()=>`<p class="zLead">Утром директор просит показать, сколько денег принёс каждый магазин. Перепишем вчерашние чеки в один лист. Если Вы никогда не работали в Excel, представьте страницу тетради в клетку.</p>
+  <h2>Как читать таблицу</h2>
+  <p>Договоримся, что каждая горизонтальная <b>строка</b> под заголовком описывает одну покупку. У неё есть три свойства. Для каждого отведён вертикальный <b>столбец</b>. На пересечении строки и столбца находится <b>ячейка</b>.</p>
+  <div class="zFigure"><div class="eye">Журнал чеков · одна смена</div>${receipts(undefined,undefined,[2])}<p>Прочитайте вторую покупку слева направо. Чек № 102 выдан в «Центре» на 90 ₽. Теперь прочитайте выделенный столбец сверху вниз. Вы увидите суммы всех трёх покупок.</p></div>
+  <h2>Что можно сделать в Excel</h2>
+  <p>Поставим фильтр на столбец «Магазин», то есть оставим на экране строки с выбранным названием. Для «Севера» остаются чеки № 101 и № 103. Складываем 150 и 150. Получаем <b>300 ₽</b>. Для «Центра» остаётся 90 ₽. Сумма 300 + 90 совпадает с итогом смены.</p>
+  <p>В Excel эти действия можно повторять с помощью фильтра и сводной таблицы. Вторая соберёт строки с одинаковым названием магазина в группу и сложит суммы внутри неё.</p>
+  <h2>Почему появляется общая база</h2>
+  <p>Теперь у каждого магазина своя копия файла. «Север» исправил ошибку в сумме и прислал второй файл. Если добавить его к первому, часть покупок будет учтена дважды. Чтобы обновить отчёт, придётся выяснить, какие записи уже исправлены.</p>
+  <p>Можно договориться, что кассы отправляют покупки в общее хранилище с едиными правилами записи. Тогда аналитик обращается к одним и тем же таблицам, задаёт период и заново получает результат. Такую работу удобно организовать в базе данных. Готовый ответ по-прежнему можно открыть в Excel.</p>
+  <aside>Общее хранилище само по себе не защищает от двойного счёта. Прежде всего нужно договориться, по какому признаку Вы отличите одну покупку от другой.</aside>`,
+  ()=>`<p class="zLead">У Вас два чека на 150 ₽ в одном магазине. Как понять, что покупок действительно две? За каждой покупкой касса закрепила собственный номер.</p>
+  <h2>Две таблицы об одной покупке</h2>
+  <p><b>База данных</b> — организованная совокупность сведений. В нашей учебной базе сведения лежат в связанных таблицах. В первой для каждого чека отведена одна строка. Во второй на каждый товар внутри чека приходится своя строка.</p>
+  <div class="zFigure"><div class="eye">Чеки · фрагмент</div>${receipts(undefined,[[101,'Север',150]],[0])}<div class="eye">Позиции этого чека</div>${receipts(['Чек','Товар','Сумма, ₽'],[[101,'Бананы',90],[101,'Яблоки',60]],[0])}<p>Номер 101 позволяет найти состав покупки. Сумма позиций 90 + 60 совпадает с итогом в верхней таблице.</p></div>
+  <p>В нашем журнале чеков номер каждой покупки уникален. Такое свойство позволяет использовать номер как <b>ключ</b> — признак, по которому можно однозначно найти запись. В таблице позиций номер 101 повторяется. Для выбора одной позиции понадобится ещё и её номер внутри чека.</p>
+  <h2>Кто отвечает на вопрос</h2>
+  <p>Таблицы нужно хранить, обновлять и читать. Эту работу выполняет <b>система управления базами данных</b>, сокращённо <b>СУБД</b>. В курсе мы работаем с PostgreSQL. Это название системы. В учебник встроена её версия для браузера.</p>
+  <ol class="zSteps"><li><b>Вы</b> формулируете просьбу. Например, «покажите суммы покупок».</li><li><b>Редактор</b> — поле, в котором Вы записываете просьбу. Кнопка запуска отправляет текст системе.</li><li><b>PostgreSQL</b> проверяет команду, ищет нужные сведения в базе и возвращает таблицу результата либо сообщает об ошибке.</li></ol>
+  <p>В редакторе можно напечатать любую фразу. Чтобы система поняла Вас, просьбу надо записать по правилам её языка. Следующий раздел покажет, как это сделать.</p>`,
+  ()=>`<p class="zLead">«Покажите номер и сумму каждого чека». Попробуем передать эту просьбу программе. Нам понадобятся два коротких английских слова и имена из нашей таблицы.</p>
+  <p><b>SQL</b> читают «эс-кью-эл». Полное название <span lang="en">Structured Query Language</span> означает «язык структурированных запросов». <b>Запрос</b> — записанная по правилам языка просьба к базе данных. Здесь мы будем читать данные.</p>
+  <h2>Сначала ответ на бумаге</h2><p>Возьмём знакомый журнал чеков. Создатель базы дал ему имя <code>receipts</code> («чеки»). У столбцов тоже есть имена. Прочитайте их под русскими заголовками.</p>
+  <div class="zFigure">${table(receipt.cols,receipt.sets[0],[0,2],['номер','магазин','сумма, ₽'])}<p>Мысленно закройте ладонью средний столбец. Должно остаться три пары чисел. Для чека 101 ожидаем сумму 150 ₽.</p></div>
+  <h2>Теперь на языке SQL</h2>
+  ${code(right)}
+  <p>Первая строка отвечает на вопрос «Что показать?». <code>SELECT</code> означает «выбрать». За ним через запятую перечислены <code>id</code> (номер) и <code>amount</code> (сумма). Порядок перечисления задаёт порядок столбцов в ответе.</p>
+  <p>Вторая строка отвечает на вопрос «Откуда взять?». <code>FROM</code> означает «из», дальше стоит имя таблицы <code>receipts</code>. Точка с запятой завершает команду. Перенос строки помогает прочитать её целиком.</p>
+  <div class="zRun zFigure"><div class="eye">Опыт с учебной базой</div><p>Запустите готовую команду. Затем смените первый столбец на «Магазин» и запустите ещё раз. Сравните две строки с суммой 150 ₽.</p>
+  <div class="row" role="group" aria-label="Первый столбец"><button data-zpick="id" aria-pressed="true">Номер</button><button data-zpick="shop" aria-pressed="false">Магазин</button></div>
+  <div id="zCommand">${code(right)}</div><div class="row"><button class="prime" id="zRun">Выполнить запрос</button><button id="zStop" hidden>Остановить</button></div><div role="status" id="zOutput"></div></div>
+  <p>Команда выбирает столбцы и сохраняет все три покупки. Исходная таблица остаётся прежней. Без отдельного указания на сортировку порядок строк может меняться, поэтому сверяйте чеки по номерам.</p>`,
+  ()=>`<p class="zLead">Управляющий смотрит на отчёт и спрашивает, почему у «Севера» выручка выше. Может быть, там в среднем тратят больше за один раз? На трёх чеках разберём, как аналитик проверяет такую догадку.</p>
+  <h2>Уточнить, что сравниваем</h2><p>Берём одну смену, оба магазина и все оплаченные покупки без возвратов. Сумму, которую в среднем платят за одну покупку, называют <b>средним чеком</b>. Сравним его с числом покупок и выручкой.</p>
+  ${receipts()}
+  <h2>Разделить ответ на две части</h2>
+  <p>У «Севера» два разных номера, 101 и 103. Вместе они дали 150 + 150 = 300 ₽. Делим 300 ₽ на две покупки и получаем 150 ₽ за покупку в среднем.</p>
+  <p>У «Центра» один чек № 102. Его 90 ₽ составляют всю выручку магазина за эту смену. Средний чек равен 90 ÷ 1 = 90 ₽.</p>
+  <div class="zFigure"><div class="eye">Отчёт за смену · рубли</div>${receipts(['Магазин','Чеки','Выручка','Средний чек'],[['Север',2,300,150],['Центр',1,90,90],['Вся сеть',3,390,130]])}
+  <p>Проверим итоги. Два чека и один чек дают три покупки. 300 + 90 = 390 ₽. Оба числа сошлись с исходным журналом.</p></div>
+  <h2>Поймать правдоподобную ошибку</h2>
+  <p>Если сложить 150 и 90 и разделить на два, получится 120 ₽. Так мы дали двум магазинам одинаковый вес. Но у «Севера» два покупателя могли заплатить по 150 ₽, а у «Центра» оплачена одна покупка на 90 ₽. Для среднего по <b>покупкам</b> каждый чек должен участвовать ровно один раз. Поэтому берём 390 ÷ 3 = 130 ₽.</p>
+  <div class="zNote"><b>Как ответить управляющему</b><p>«За эту смену „Север“ получил на 210 ₽ больше. Там было больше покупок, две против одной, и выше средний чек, 150 ₽ против 90 ₽. Чтобы понять, повторяется ли разница, я сравню одинаковые дни недели за месяц».</p></div>
+  <p>Даже безупречная команда может ответить на другой вопрос. Поэтому до запуска аналитик записывает, что означает одна строка ответа, а после запуска сверяет итог с исходными записями.</p>`,
+  ()=>`<p class="zLead">Магазин начал принимать вторую поставку клубники в середине дня. Продажи выросли. Окупился ли дополнительный рейс? К концу учебника Вы сможете подготовить обоснованный ответ для двух магазинов.</p>
+  <p>Продажи сами по себе не дадут ответа. Нужно узнать стоимость ягод, потери и расходы на доставку. Данные придут из разных таблиц. Пройдём путь от чтения одной таблицы до проверки такого решения.</p>
+  <div class="zMap">${figures.map(([nums,title,text])=>`<div><span class="eye">Главы ${nums}</span><h2>${title}</h2><p>${text}</p></div>`).join('')}</div>
+  <h2>Выпускная работа</h2><p>Два магазина, «Лесной» и «Речной», неделю принимали по две поставки клубники в день. Вы подготовите отчёт по каждому магазину и неделе, проверите расчёты, предложите решение для каждой точки и рассмотрите общий маршрут. Затем изменится цена доставки. Вам предстоит объяснить, при какой цене рекомендацию придётся пересмотреть.</p>
+  <p>В результате у Вас будут <b>запрос, таблица с проверенными числами и записка для руководителя</b>. Хорошая записка показывает, что стоит сделать, почему Вы так решили и каких сведений для уверенного вывода пока не хватает.</p>
+  <aside>Введение готовит к работе и отмечается отдельно. В основном курсе 24 главы. Выпускная работа следует за ними. Все темы и поиск доступны в <a href="#course">оглавлении</a>.</aside>`,
+  ()=>`<p class="zLead">Первая цель — самостоятельно получить нужные столбцы из незнакомой таблицы и объяснить, почему результат верен. Вот как провести одно занятие.</p>
+  <h2>Репетиция без клавиатуры</h2>
+  <p>Кладовщик просит показать товар и число коробок по каждой поставке. В понедельник привезли 4 коробки груш, во вторник ещё 4. Обе поставки нужны для проверки накладных.</p>
+  <div class="zFigure">${receipts(['Поставка','Товар','Коробки'],[[71,'Груши',4],[72,'Груши',4]])}
+  <p>Прежде чем смотреть разбор, решите, сколько строк Вы оставите и какие два значения окажутся в каждой.</p>
+  <details><summary>Сверить прогноз</summary><div class="pad">${receipts(['Товар','Коробки'],[['Груши',4],['Груши',4]])}<p>Строки выглядят одинаково. У них разные номера поставок, которые нас попросили не показывать. Если оставить одну строку, из отчёта исчезнут четыре коробки.</p></div></details></div>
+  <h2>Порядок работы в главе</h2>
+  <ol class="zSteps"><li><b>Прочитайте задачу.</b> Назовите одно событие, которому соответствует строка исходной таблицы. Отдельно назовите строку будущего отчёта.</li>
+  <li><b>Предскажите ответ.</b> Запишите число строк и один пример. Запустите готовую команду и объясните каждое её слово.</li>
+  <li><b>Измените одну деталь.</b> Замените столбец и сравните результат с прогнозом. Если база сообщает об ошибке, проверьте имена и запятые. Если команда выполнилась, проверьте смысл чисел.</li>
+  <li><b>Закройте образец.</b> Напишите запрос по памяти. Если понадобилась помощь, разберите подсказку, затем выберите другой вариант и решите его самостоятельно.</li>
+  <li><b>Проверьте перенос навыка.</b> На новой таблице объясните, какие сведения сохранились, а какие исчезли. После занятия запишите одну ошибку и способ её распознать.</li></ol>
+  <h2>Когда идти дальше</h2><p>В первой главе пять шагов. Для пятого решите новый вариант без подсказок и ответьте на вопросы к результату. Собственные исправления разрешены. В журнале проверьте, что отмечено 5 из 5 шагов. Затем переходите к главе 02.</p>
+  <p>После первой решённой задачи пятого шага начнётся отсчёт до повторения. Первая проверка откроется через сутки. В плане первой главы ещё четыре встречи с материалом — на 3-й, 7-й, 14-й и 30-й день. Между ними можно изучать новые темы.</p>`,
+  ()=>`<p class="zLead">На первом занятии Вам понадобятся только глава 01 и журнал. Устанавливать программы и создавать учётную запись для первых запросов не потребуется.</p>
+  <h2>Первый вход и возвращение</h2>
+  <p>Кнопка внизу откроет «Чек и таблица». В первой главе найдите № 101 в журнале чеков и в списке товаров. Один раз объясните вслух, почему число строк разное. Затем ответьте на два вопроса. На третьем шаге Вы запустите первый запрос в редакторе с проверкой.</p>
+  <p>Нажмите «БАЗА SQL» вверху, чтобы вернуться на главную. Кнопка продолжения ведёт к сохранённому месту в основной программе. У введения своя закладка. Чтобы вернуться к прочитанному, откройте «Введение» или выберите нужный раздел в оглавлении.</p>
+  <h2>Где искать помощь</h2><dl class="zDef">
+  <dt><a href="#course">Оглавление</a></dt><dd>Найдите главу по номеру, теме или команде. На телефоне разделы доступны через «Меню».</dd>
+  <dt><a href="#dictionary">Словарь</a> и <a href="#cards">карточки команд</a></dt><dd>Уточните значение слова и попробуйте вспомнить его без подсказки.</dd>
+  <dt><a href="#functions">Функции</a></dt><dd>Здесь можно разобрать готовое действие, например округление числа, и потренироваться его записывать.</dd>
+  <dt><a href="#free">Свободный редактор</a></dt><dd>Здесь можно провести свой опыт. Для зачёта выполняйте задание в самой главе. Черновики на учебных таблицах сохраняются. Если загрузили свой файл CSV, сохраните запрос отдельно. Этот файл и запрос к нему в журнал не входят.</dd></dl>
+  <h2>Как сохранить работу</h2><p>Откройте «Журнал», на телефоне — «Меню → Журнал и сохранение». Записи хранятся в этом браузере. Перед сменой устройства, браузера или файла скачайте копию. Затем откройте учебник в новом месте, выберите «Восстановить из копии» и укажите скачанный файл. Восстановление заменяет текущие записи. Сохраните их заранее, если они нужны.</p>
+  <div class="zNote"><b>Если хочется пройти тему ещё раз</b><p>Просто откройте её в оглавлении. Оценки и попытки сохранятся. Если нужен чистый журнал, выберите «Сбросить прогресс», укажите одну главу или весь SQL, скачайте копию и прочитайте предупреждение. Вы можете отменить действие до подтверждения.</p>
+  <div class="row"><button type="button" data-zlog>Открыть журнал</button><button type="button" data-sql-reset>Сбросить прогресс</button></div></div>`
+ ];
+ const questions = [
+ ['В журнале есть только номера чеков и суммы. Можно ли узнать, сколько продано яблок?',['Да, достаточно сложить суммы.','Нет, нужны состав покупок и количество товара.'],1,'По чеку на 150 ₽ нельзя восстановить, сколько в нём яблок и были ли они вообще.','Сумма даст выручку в рублях. Вспомните, какие сведения о каждом товаре остались за пределами журнала.'],
+ ['Что получится, если оставить только строки «Севера»?',['Две покупки на 300 ₽.','Одна покупка на 150 ₽.','Три покупки на 390 ₽.'],0,'Номера 101 и 103 различны. Каждый чек добавляет 150 ₽.','Вернитесь к столбцу «Магазин». Отметьте каждый номер со словом «Север», даже если суммы совпадают.'],
+ ['Редактор закрылся. Что из перечисленного отвечает за хранение записей в общей базе магазина?',['Окно, где печатали команду.','Сама команда SQL.','Система управления базами данных.'],2,'СУБД хранит записи и принимает запросы от программ. Окно редактора нужно для работы с текстом.','Представьте, что к одним и тем же данным обратились с двух компьютеров. Кто принимает обе просьбы?'],
+ ['В команде SELECT id, amount FROM receipts какой фрагмент задаёт источник данных?',['id, amount','FROM receipts'],1,'После FROM указано имя таблицы. После SELECT перечислены нужные столбцы.','Названия двух столбцов отвечают на вопрос «что?». Найдите слово со значением «из».'],
+ ['В «Севере» за день было три чека по 100 ₽, в «Центре» — один на 200 ₽. Каков средний чек сети?',['125 ₽','150 ₽','250 ₽'],0,'Сеть получила 300 + 200 = 500 ₽ за четыре покупки. 500 ÷ 4 = 125 ₽.','Сложите деньги со всех чеков и разделите на число покупок. Магазинов два, покупок четыре.'],
+ ['Продажи клубники выросли. Чего не хватает для решения о втором рейсе?',['Достаточно выручки за последнюю неделю.','Нужны сопоставимые периоды, стоимость ягод, потери и расходы на рейс.'],1,'После вычета дополнительных расходов рост продаж может оказаться невыгодным.','Представьте, что каждый дополнительный рубль выручки потребовал двух рублей расходов.'],
+ ['Запрос выполнился без ошибки. Что подтвердит, что он решает задачу?',['Он дал ожидаемое число строк и прошёл ручную сверку на примере и на новых данных.','Этого достаточно, раз база приняла текст.'],0,'Проверяйте и состав строк, и числа внутри них. Разные примеры помогают заметить случайное совпадение.','Программа примет и команду, которая выбрала другой столбец. Как Вы это заметите?'],
+ ['Вы хотите ещё раз прочитать главу и сохранить прежние решения. Что выберете?',['Сброшу всё обучение.','Открою главу из оглавления.'],1,'Повторное чтение доступно всегда. Для возврата к уроку ничего стирать не нужно.','Сброс удалит выбранные записи. Найдите способ вернуться к тексту, сохранив журнал.']
+ ];
+
+ const fresh=()=>({last:1,read:[],answers:{}});
+ const get=()=>state.introduction||fresh();
+ const known=()=>get().read.length===8;
+ const zurl=n=>'#intro-'+n;
+ const active=()=>!!(state.course?.last||stepsDone()||state.start||cursor?.page>1||state.projection?.chosen?.length||Object.keys(state.quiz).length||Object.keys(state.items).length);
+ function primary(){
+  if(known())return `<a class="prime go" href="#1">Начать главу 01 ${icon('forward')}</a>`;
+  const partial=state.introduction,last=partial?.last||1;
+  return `<a class="prime go" href="${zurl(last)}">${partial?'Вернуться к '+unit(last):'Начать с введения'} ${icon('forward')}</a>`
+ }
+ function links(n,full=false){
+  const done=get().read;
+  return short.map((title,i)=>`<a href="${zurl(i+1)}" ${n===i+1?'aria-current="page"':''}><span class="zNo">${unit(i+1)}</span><span>${esc(full?names[i]:title)}</span>${done.includes(i+1)?'<span aria-label="Прочитано" role="img">'+icon('check')+'</span>':icon('next')}</a>`).join('')
+ }
+ function overview(){
+  const num=get().read.length;
+  return `<div class="zOverview">
+    <div><div class="eye">Глава 00 · Введение</div><h2>Откуда берутся цифры в отчёте?</h2>
+    <p>Проследите за одной покупкой от кассы до отчёта управляющему. Разберитесь, как устроена база данных, запустите запрос и проверьте, правильно ли посчитан средний чек.</p>
+    <div class="zReadCount">${num?'Прочитано разделов · '+num+' из 8':'8 разделов · без оценки'}<progress max="8" value="${num}" aria-label="Прочитано разделов введения"></progress></div></div>
+    <div class="zIndex">${links(0)}</div></div>`
+ }
+ function home(){
+  const top=$('#topCTA'),hasWork=active();
+  const choice=top.querySelector('.go'),hint=top.querySelector('.leadNote');
+  if(!hasWork){
+   choice.outerHTML=primary();
+   hint.textContent=known()?'Введение прочитано. Начните с чека № 101.':state.introduction?'Глава 00 · '+short[get().last-1]:'Опыт программирования не нужен. Начните в браузере.';
+  }
+  if(hasWork||known()){
+   top.querySelector('.callrow').insertAdjacentHTML('beforeend',`<a class="textbutton" href="${zurl(known()?1:get().last)}">${known()?'Открыть введение':state.introduction?'Введение · '+unit(get().last):'Введение'}</a>`)
+  }
+  const tools=document.createElement('div');tools.className='zActions';
+  tools.innerHTML=`<button class="textbutton" data-zlog>${icon('log')}Журнал</button><button class="textbutton" data-sql-reset>${icon('repeat')}Сбросить прогресс</button>`;
+  top.append(tools);
+  const outline=$('#outline'),menu=outline.querySelector('.fHome'),stats=menu.nextElementSibling;
+  const journey=`<div class="zRoute">
+   <div><span class="eye">Принцип занятий</span><h2>Как мы будем учиться</h2><p>Сначала разберём вопрос на нескольких записях. Потом решим его на языке SQL и проверим себя на новых данных.</p><a href="#intro-7">Разобрать одно занятие ${icon('next')}</a></div>
+   <ol><li><b>Посчитайте вручную.</b> Предскажите, что должно получиться.</li><li><b>Запустите пример.</b> Измените одну деталь и проверьте, как изменился ответ.</li><li><b>Решите самостоятельно.</b> Объясните результат и вернитесь к задаче по памяти через сутки.</li></ol></div>`;
+  const cover=document.createElement('div');cover.className='zStart';cover.innerHTML=overview()+journey;
+  if(!hasWork&&!known()){
+    menu.before(cover);
+    if(stats.matches('p.minor'))stats.remove();
+  }else{
+    const target=outline.querySelector('.endlinks');
+    target.after(cover)
+  }
+  const heading=outline.querySelector('h2.fSubtitle:last-of-type');
+  if(heading&&heading.nextElementSibling?.classList.contains('fParts')){
+   heading.insertAdjacentHTML('afterend','<p class="zGoal">Стоит ли возить клубнику дважды в день? Это вопрос выпускной работы. Вы сопоставите выручку, потери и стоимость рейсов, а затем обоснуете решение для каждой точки. <a href="#intro-6">Что даст каждая часть курса</a></p>');
+  }
+ }
+ function toc(){
+  const info=$('#courseView .tools');
+  info.insertAdjacentHTML('afterend',`<details class="zContents"><summary>Глава 00 · Введение в SQL <small>${get().read.length} из 8</small></summary><div class="zIndex">${links(0,true)}</div></details>`);
+  const find=$('#findChapter'),box=$('#courseView .zContents');
+  function matchIntro(){const v=norm(find.value);if(!v)return;
+   const k=v.match(/^00[.,]([1-8])$/);
+   if(k||/^(?:0|00|глава 00|введение|введение в sql)$/.test(v)||v.length>=3&&names.some(t=>norm(t).includes(v))){
+    box.open=true;
+    const el=$('#findHint');
+    if(!$('#chapterList .fLesson')){ $('#chapterList>p:only-child')?.remove();el.innerHTML='Введение · <a href="'+zurl(k?+k[1]:1)+'">'+(k?names[+k[1]-1]:'Глава 00')+'</a>';}
+   }
+  }
+  find.addEventListener('input',matchIntro);matchIntro();
+ }
+ function runner(){
+  const run=$('#zRun'),out=$('#zOutput'),stop=$('#zStop'),options=all('[data-zpick]');
+  let selected='id';
+  options.forEach(b=>b.onclick=()=>{
+   selected=b.dataset.zpick;options.forEach(v=>v.setAttribute('aria-pressed',String(v===b)));
+   $('#zCommand').innerHTML=code('SELECT '+selected+', amount\nFROM receipts;');out.replaceChildren();
+  });
+  stop.onclick=()=>window.stopLessonSQL();
+  run.onclick=async()=>{
+   const currentTurn=turn;
+   options.forEach(b=>b.disabled=true);run.disabled=true;stop.hidden=false;
+   out.textContent='Запускаем учебную базу…';
+   try{
+    const data=await window.runLessonSQL({...receipt,sets:[receipt.sets[0]]},$('#zCommand pre').textContent);
+    if(currentTurn!==turn||!out.isConnected)return;
+    const r=data.results?.[0];
+    if(!r||r.error||data.technical){out.textContent=data.technical||'Запрос не выполнен. Попробуйте ещё раз.';return}
+    out.innerHTML=table(r.cols,r.rows)+`<p>${selected==='id'?'Сверьте с журналом. У № 101 и № 103 по 150 ₽, у № 102 — 90 ₽. Теперь попробуйте «Магазин».':'В ответе дважды встречается «Север, 150». Номера скрыты, но покупки № 101 и № 103 по-прежнему учтены отдельно.'}</p>`;
+   }catch{out.textContent='Учебную базу не удалось открыть. Попробуйте повторить запуск.'}
+   finally{if(out.isConnected){options.forEach(b=>b.disabled=false);run.disabled=false;stop.hidden=true}}
+  }
+ }
+ function viewLesson(n){
+  if(!state.introduction||get().last!==n){state.introduction={...get(),last:n};save()}
+  const z=get(),read=z.read.includes(n),[q,a,correct,why,hint]=questions[n-1],last=n===8,back=active();
+  const main=$('#zeroView'),path=last?(back?'#home':'#1'):zurl(n+1);
+  main.innerHTML=`<div class="zTop"><a href="#home">${icon('back')} Главная</a><span>Глава 00 · Введение в SQL</span><a href="#course">Оглавление ${icon('list')}</a></div>
+    <div class="zLayout"><div class="zSide"><details id="zSections" ${matchMedia('(min-width: 961px)').matches?'open':''}><summary>Разделы введения <span>${n} / 8</span></summary><div class="zIndex">${links(n)}</div></details>
+    <div class="zReadCount"><span>Прочитано · ${z.read.length} из 8</span><progress max="8" value="${z.read.length}" aria-label="Прочитано"></progress></div></div>
+    <article class="zArticle"><div class="eye">Раздел ${unit(n)}</div><h1>${names[n-1]}</h1>
+    ${blocks[n-1]()}
+    <div class="zTest"><div class="eye">Проверка для себя · без оценки</div><h2 id="zQ">${q}</h2><div role="group" aria-labelledby="zQ">${a.map((answer,i)=>`<button type="button" data-zanswer="${i}" aria-pressed="false">${esc(answer)}</button>`).join('')}</div><div role="status" id="zFeedback"></div></div>
+    <div class="zAdvance">
+    <span>${read?'Этот раздел уже отмечен как прочитанный.':'Кнопка «'+(last?'Завершить раздел':'Дальше')+'» отметит раздел как прочитанный.'}</span>
+    <div class="row between"><a href="${n===1?'#home':zurl(n-1)}">${icon('back')} ${n===1?'Главная':'Назад'}</a>
+    <a data-znext="${n}" class="prime go" href="${path}">${last?'Завершить раздел · '+(back?'на главную':'к главе 01'):'Дальше · '+unit(n+1)} ${icon('forward')}</a></div>
+    ${last&&back?'<a href="#1" data-preview>Открыть начало главы 01 без смены закладки</a>':''}
+    ${!last?'<small>Далее — '+names[n]+'</small>':''}
+    </div>
+    <div class="zFoot"><button class="textbutton" id="zPrint">Печатать введение</button><button class="textbutton" data-zlog>Журнал и сохранение</button>${back?academy.choose():'<a href="#1">Перейти к главе 01</a>'}</div></article></div>`;
+  document.title=unit(n)+' · '+names[n-1]+' — БАЗА SQL';
+  const options=all('[data-zanswer]'),feedback=$('#zFeedback');
+  function mark(i){
+   options.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+   feedback.textContent=(i===correct?'Верно. '+why:'Попробуйте ещё раз. '+hint);
+   feedback.className=i===correct?'zRight':'zAgain'
+  }
+  if(z.answers[n]!==undefined)mark(z.answers[n]);
+  options.forEach((b,i)=>b.onclick=()=>{z.answers[n]=i;mark(i);save()});
+  $('[data-znext]').onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!read){z.read.push(n);save()}};
+  $('#zPrint').onclick=()=>window.print();
+  if(n===4)runner();
+ }
+ function print(){
+  const el=$('#printout');
+  el.innerHTML='<h1>SQL с нуля · Введение</h1>'+blocks.map((block,i)=>{
+   const [q,a,c,why]=questions[i];return '<article class="zPaper"><h2>'+unit(i+1)+' · '+names[i]+'</h2>'+block()+'<h3>Проверка для себя</h3><p>'+q+'</p><p>'+a[c]+' '+why+'</p></article>'
+  }).join('');
+  el.querySelectorAll('button,.zRun').forEach(b=>b.remove());
+  el.querySelectorAll('details').forEach(d=>d.open=true)
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('[data-zlog]'))showLog()});
+ return {primary,home,toc,viewLesson,active,print,known}
+})();
+
+// Операции с журналом SQL. Пустая запись новее старых форматов и не даёт им загрузиться снова.
+function sqlPositionWritable(){
+ return !conflict&&!mem&&(readLocal(key)||'')===saved
+}
+function downloadSQLJournal(){
+ const copy={...state,sqlBookmark:cursor};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(copy)],{type:'application/json'}));
+ a.download='БАЗА_SQL_Журнал_'+Date.now()+'.json';
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function sqlFreshJournal(scope){
+ if(scope==='all')return zero();
+ const next=JSON.parse(JSON.stringify(state));
+ if(scope==='intro'){delete next.introduction;return next}
+ if(scope==='1'){
+  Object.assign(next,zero());
+  delete next.projection;delete next.legacyPractice;
+ }
+ if(next.retail&&typeof next.retail==='object')delete next.retail[scope];
+ const c=next.course;
+ if(c){
+  delete c.ch[scope];
+  if(+c.last.slice(1,3)===+scope)c.last='';
+  for(const id of Object.keys(c.review||{}))if(id.startsWith(scope+'_'))delete c.review[id];
+ }
+ return next
+}
+function sqlClearPlaces(scope){
+ const allPlaces=scope==='all'||scope==='restore';
+ if(allPlaces||scope==='1'){
+  historyPlaces.clear();cursor=null;
+  localStorage.removeItem(placeKey)
+ }
+ if(scope==='all'){
+  localStorage.removeItem(oldKey);
+  localStorage.removeItem('baza-sql-lesson-01-r1')
+ }
+ const prefix='c'+scope.padStart(2,'0');
+ let route='';
+ if(+scope>=2)try{route=JSON.parse(readLocal(posKey))?.route||''}catch{}
+ if(allPlaces||typeof route==='string'&&route.startsWith(prefix))localStorage.removeItem(posKey);
+ try{
+  const visual={3:['logicA','logicOp','whereNull'],8:['logic','minSale'],12:['join0','join1','join2'],13:['vendor'],18:['frameMode','frameRow']};
+  const elements=['scene'+scope,...(visual[scope]||[])];
+  for(let i=sessionStorage.length-1;i>=0;i--){
+   const id=sessionStorage.key(i);
+   if(id.startsWith(posKey)&&(allPlaces||id.startsWith(posKey+prefix))||
+      id.startsWith('baza-sql:edu3:')&&(allPlaces||elements.includes(id.slice('baza-sql:edu3:'.length)))||
+      scope==='all'&&(id==='baza-function'||id==='baza-function-filters'||id.startsWith('baza-function-draft-')))
+    sessionStorage.removeItem(id)
+  }
+ }catch{}
+}
+// Сначала заменяем одну запись, только после удачной записи меняем состояние страницы.
+function sqlReplaceJournal(next,scope,caption){
+ const fail=message=>{
+  const note=$('#sqlResetMessage')||$('#stateMsg');
+  if(note){note.textContent=message;note.focus()}
+ };
+ const restoring=scope==='restore';
+ const bookmark=restoring?next.sqlBookmark:null;
+ delete next.sqlBookmark;
+ next.rev=Date.now()+':'+Math.random();
+ try{
+  if(conflict||(localStorage.getItem(key)||'')!==saved){
+   fail('Записи изменились в другом окне. Скачайте копию текущего журнала, обновите страницу и проверьте записи. Изменения не применены.');
+   return
+  }
+  const raw=JSON.stringify(next);
+  localStorage.setItem(key,raw);
+  saved=raw;mem=false
+ }catch{
+  fail('Браузеру не удалось записать журнал. Проверьте свободное место и разрешения на сохранение. Прежние данные остались на месте.');
+  return
+ }
+ state=next;
+ if(scrollFrame)cancelAnimationFrame(scrollFrame);
+ if(posPending)cancelAnimationFrame(posPending);
+ scrollFrame=posPending=0;readRoute='';page=0;view='home';jumpBack=false;nextPreview=false;previewing=false;jumpTo=0;openTopic=null;
+ let note='';
+ try{sqlClearPlaces(scope)}catch{note=' Браузер не позволил очистить часть закладок.'}
+ let route='home';
+ if(restoring){
+  if(bookmark&&Number.isInteger(bookmark.page)&&bookmark.page>=1&&bookmark.page<=6){
+   cursor={page:bookmark.page,task:typeof bookmark.task==='string'&&Object.hasOwn(tasks,bookmark.task)?bookmark.task:'',y:Number.isFinite(bookmark.y)?Math.max(0,bookmark.y):0}
+  }else if(state.page>1||Object.keys(state.items).length||Object.keys(state.quiz).length){
+   cursor={page:state.page,task:state.sub[state.page],y:0}
+  }
+  if(cursor)try{localStorage.setItem(placeKey,JSON.stringify(cursor))}catch{}
+  route=state.course?.last||cursor?.page||'home';
+  jumpBack=!!cursor&&!state.course?.last
+ }
+ if(scope==='all'||scope==='1'||restoring){
+  ids.clear();[...solo,...review,...extras()].forEach(k=>ids.add(k));
+  lines(0);$('#phrase button')?.click();
+  all('#s1 details,#s2 details').forEach(el=>el.open=false);
+  const guide=$('#s2 [data-retail="1"]');
+  if(guide)guide.outerHTML=retailGuide(1);
+  staticQ()
+ }
+ $('#panel').close();$('#body').replaceChildren();$('#printout').replaceChildren();warn('');
+ history.replaceState(null,'','#'+route);
+ show();
+ const status=document.createElement('div');
+ status.className='sqlResetDone wide';status.setAttribute('role','status');
+ const close=document.createElement('button');close.type='button';close.textContent='Понятно';close.onclick=()=>status.remove();
+ status.append(document.createTextNode(caption+note),close);
+ $('.sqlResetDone')?.remove();$('#main').before(status);
+ window.addEventListener('hashchange',()=>status.remove(),{once:true})
+}
+function restoreSQLJournal(value){
+ sqlReplaceJournal(value,'restore','Журнал SQL восстановлен из копии.')
+}
+function openSQLReset(){
+ const names=new Map([['intro','Введение'],...courseMap.map(x=>[String(+x[1]),'Глава '+x[1]+' · '+x[2]]),['25','Выпускная работа'],['all','Весь курс SQL']]);
+ const opts=Array.from(names).slice(0,-1).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');
+ const csv=$('#freeSet')?.value==='csv';
+ modal('Сбросить прогресс',`<div class="sqlResetBox">
+  <h2><label for="sqlResetScope">Что начать заново?</label></h2>
+  <p>Только SQL в этом браузере. Тема и другие курсы сохранятся.</p>
+  <select id="sqlResetScope" autocomplete="off">
+   <option value="">Выберите раздел</option>
+   <optgroup label="Отдельный раздел">${opts}</optgroup>
+   <optgroup label="Полный сброс"><option value="all">Весь курс SQL</option></optgroup>
+  </select>
+  <div id="sqlResetWarning" aria-live="polite" hidden></div>
+  <p>Для возврата сохраните копию. «Журнал» → «Восстановить из копии» заменит весь журнал SQL.</p>
+  <button type="button" id="sqlResetBackup">Скачать копию журнала</button>
+  <p id="sqlResetSaved" class="minor" role="status"></p>
+  ${csv?'<p>При выходе из редактора закроется Ваш CSV. Скопируйте текст запроса отдельно. Данные CSV и запрос к ним в журнал не входят.</p>':''}
+  <label class="sqlResetCheck" hidden><input type="checkbox" id="sqlResetAcknowledge" autocomplete="off"><span></span></label>
+  <div class="row"><button type="button" id="sqlResetCancel">Отмена</button><button type="button" id="sqlResetApply" disabled>Сбросить прогресс</button></div>
+  <p id="sqlResetMessage" tabindex="-1" role="alert"></p>
+ </div>`);
+ const scope=$('#sqlResetScope'),apply=$('#sqlResetApply'),check=$('#sqlResetAcknowledge'),warnBox=$('#sqlResetWarning'),cancel=$('#sqlResetCancel');
+ function choose(){
+  const k=scope.value,global=k==='all',intro=k==='intro',final=k==='25';
+  check.checked=false;apply.disabled=true;
+  warnBox.hidden=check.parentNode.hidden=!names.has(k);
+  $('#sqlResetMessage').textContent='';
+  if(!names.has(k)){apply.textContent='Сбросить прогресс';return}
+  const label=names.get(k);
+  const what=global?'Удалятся все записи от введения до выпускной работы, включая черновики, карточки, повторения и отдельную практику. Временные черновики карточек функций в копию не входят.':
+   intro?'Удалятся отметки о чтении, ответы и закладка введения. Все главы, выпускная работа и практика сохранятся.':
+   'Удалятся ответы, черновики, заметки, попытки, зачёты и повторения этого раздела. Другие разделы и свободный редактор сохранятся.';
+  warnBox.innerHTML='<strong>'+esc(label)+'</strong><p>'+what+'</p>';
+  if(+k>=1&&+k<=24&&state.course?.ch?.[25]?.done)warnBox.innerHTML+='<p>Выпускная работа сохранится. Чтобы её зачёт снова отображался, потребуется повторно пройти выбранную главу.</p>';
+  check.nextElementSibling.textContent=global?'Подтверждаю удаление всего прогресса SQL.':'Подтверждаю удаление записей выбранного раздела.';
+  apply.textContent=global?'Сбросить весь курс':intro?'Сбросить введение':final?'Сбросить выпускную работу':'Сбросить главу '+k.padStart(2,'0')
+ }
+ scope.onchange=choose;
+ check.onchange=()=>apply.disabled=!(check.checked&&names.has(scope.value));
+ cancel.onclick=()=>$('#panel').close();
+ on('#sqlResetBackup',()=>{
+  downloadSQLJournal();
+  $('#sqlResetSaved').textContent='Перед сбросом проверьте, что файл журнала появился в загрузках.'
+ });
+ apply.onclick=()=>{
+  const k=scope.value;
+  if(!check.checked||!names.has(k)||apply.disabled)return;
+  const text=k==='all'?'Прогресс SQL сброшен. Можно начать с введения.':'Записи раздела «'+names.get(k)+'» сброшены.';
+  sqlReplaceJournal(sqlFreshJournal(k),k,text)
+ };
+ choose();scope.focus({preventScroll:true})
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-sql-reset]'))openSQLReset()
+});
 
 staticQ();show();
 
