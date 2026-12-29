@@ -1339,7 +1339,7 @@ body:has(#plateViewer[open]){overflow:hidden}
 @media print{#plateViewer,.sqlPlate{display:none!important}}
 </style></head>
 <body><noscript>Скачайте файл учебника и откройте его в современном браузере с включённым JavaScript. В окне предварительного просмотра тренажёр может быть недоступен.</noscript><header class="siteHeader"><div class="wide header"><a href="#home" class="brand" aria-label="БАЗА SQL, на главную"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#dcfa9c" d="M0 2H26V7H0ZM0 11H18V16H0ZM0 20H26V25H0Z"/></svg>БАЗА <span>SQL</span></a>
-<div id="global" role="navigation" aria-label="Главное меню"><a href="#home">Главная</a><a href="#intro-1">Введение</a><a href="#course">Оглавление</a><a href="#functions">Функции</a><a href="#dictionary">Словарь</a><a href="#free">Редактор</a></div>
+<div id="global" role="navigation" aria-label="Главное меню"><a href="#home">Главная</a><a data-intro-home href="#intro-1">Введение</a><a href="#course">Оглавление</a><a href="#functions">Функции</a><a href="#dictionary">Словарь</a><a href="#free">Редактор</a></div>
 <div class="siteTools"><button id="log" aria-label="Журнал работы и сохранение"><i data-icon="log"></i><span>Журнал</span></button><button id="theme" aria-label="Сменить тему"></button><button id="menubtn" aria-haspopup="dialog"><i data-icon="menu"></i>Меню</button></div></div></header>
 <div id="local" hidden><div class="wide"><nav id="nav" aria-label="Этапы первой главы"></nav><div id="small"><label for="toc">Глава 01</label><select id="toc" aria-label="Этапы первой главы"></select></div></div></div>
 <div class="wide"><div id="warning" role="status" hidden></div></div>
@@ -1444,7 +1444,7 @@ FROM receipts;</pre></div></details>
 </div></section>
 <section id="s3" hidden></section><section id="s4" hidden></section><section id="s5" hidden></section><section id="s6" hidden></section>
 <div id="pager" class="row between"></div></main>
-<footer class="wide"><span>БАЗА &nbsp; / &nbsp; SQL · 3.1.1</span><button id="refs">Источники и печать</button><span id="status"></span></footer>
+<footer class="wide"><span>БАЗА &nbsp; / &nbsp; SQL · 3.1.2</span><button id="refs">Источники и печать</button><span id="status"></span></footer>
 <dialog id="plateViewer" aria-labelledby="plateTitle"><div id="plateBar"><b id="plateTitle"></b><button id="plateZoom" type="button">Увеличить</button><button id="plateClose" type="button" aria-label="Закрыть рисунок" autofocus><span>Закрыть</span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="platePaper" role="region" aria-label="Иллюстрация" tabindex="0"></div></dialog>
 <dialog id="panel" aria-labelledby="panelName"><div class="row between"><b id="panelName"></b><button id="close">Закрыть ×</button></div><div id="body"></div></dialog>
 <template id="materials"><h2>Материалы курса</h2>
@@ -2232,7 +2232,7 @@ let jumpTo=0;
  }
 
 function valid(o){
- if(!validIntro(o?.introduction))return false;
+ if(!validIntro(o?.introduction)||o?.sqlGeneration!==undefined&&typeof o.sqlGeneration!=='string')return false;
  if(o?.projection!==undefined){
   const x=o.projection;
   if(!x||typeof x.ok!=='boolean'||!Array.isArray(x.chosen)||x.chosen.length>2||new Set(x.chosen).size!==x.chosen.length||x.chosen.some(c=>!receipt.cols.includes(c)))return false
@@ -2246,16 +2246,93 @@ function valid(o){
 }
 function warn(msg){$('#warning').hidden=!msg;$('#warning').textContent=msg}
 try{saved=localStorage.getItem(key)||'';const raw=saved||localStorage.getItem(oldKey)||localStorage.getItem('baza-sql-lesson-01-r1');if(raw){const obj=JSON.parse(raw);if(valid(obj))state=upgrade(obj);else throw Error()}}catch{mem=true}
-function save(){
- if(page>0)recordPlace();if(!mem&&!conflict)try{
-  if((localStorage.getItem(key)||'')!==saved)conflict=true;
-  else{state.rev=Date.now()+':'+Math.random();const s=JSON.stringify(state);localStorage.setItem(key,s);saved=s}
- }catch{mem=true}
- if(mem)warn('Браузер не сохранил запись. До закрытия файла откройте «Журнал» и скачайте копию.');
- if(conflict)warn('В другом окне появилась новая версия. Здесь автосохранение остановлено. Скачайте копию из журнала и обновите страницу.');
- $('#status').textContent=conflict||mem?'Сохраните копию':'Сохранено в этом браузере';
+// Ход чтения — отдельный ключ. Один сброс или импорт отделяет прежние вкладки.
+const readingKey=key+'-reading', cloneSQL=x=>JSON.parse(JSON.stringify(x));
+const courseRoute=x=>typeof x==='string'&&/^c(?:(?:0[2-9]|1\d|2[0-4])(?:-[1-6])?|25(?:-[46])?)$/.test(x);
+function reading(){
+ try{
+  const v=JSON.parse(localStorage.getItem(readingKey));
+  if(v&&v.generation===state.sqlGeneration)return v
+ }catch{}
+ return {generation:state.sqlGeneration}
 }
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==saved){conflict=true;save()}});
+function writeReading(field,value){
+ if(sqlPositionWritable())try{localStorage.setItem(readingKey,JSON.stringify({...reading(),[field]:value}))}catch{}
+}
+function loadReading(){
+ const r=reading();
+ if(Number.isInteger(r.intro)&&r.intro>=1&&r.intro<=8)(state.introduction??={read:[],answers:{}}).last=r.intro;
+ if(courseRoute(r.main)||r.main==='')(state.course??={ch:{}}).last=r.main;
+ if(/^(?:[1-9]|1\d|2[0-6])$/.test(r.free))(state.course??={ch:{},last:''}).freeTab=r.free;
+ if(Number.isInteger(r.mixed)&&r.mixed>=0&&r.mixed<=20)((state.course??={ch:{},last:''}).v3??={}).position=r.mixed
+}
+// Сравниваем с версией, которую видела вкладка. Попытка с её SQL, проверкой
+// и пометкой помощи неделима. Разные задания и ответы можно объединить.
+const sameSQL=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const splitSQL=/^(?:items|quiz|done|retail|introduction(?:\.answers)?|course(?:\.(?:ch(?:\.\d+(?:\.jobs)?)?|drafts|review|terms|functions|v3(?:\.practice)?))?)$/;
+function mergeSQL(base,before,mine,theirs,path=''){
+ if(sameSQL(theirs,base)||sameSQL(mine,theirs))return mine;
+ if(sameSQL(before,mine))return theirs;
+ if(path==='introduction.read')return Array.from(new Set([...theirs,...mine]));
+ if(['rev','sub','page','course.last','course.freeTab','course.v3.position','introduction.last'].includes(path))return mine;
+ if((!path||splitSQL.test(path))&&mine?.constructor===Object&&theirs?.constructor===Object){
+  const out=Object.create(null);
+  for(const k of new Set([...Object.keys(mine),...Object.keys(theirs)])){
+   out[k]=mergeSQL(base?.[k],before?.[k],mine[k],theirs[k],path?path+'.'+k:k)
+  }
+  return out
+ }
+ throw Error('conflict')
+}
+let baseSQL=cloneSQL(state),shownSQL=baseSQL,foreignSQL=false,pendingSQL=0;
+loadReading();
+function sqlWarning(){
+ if(mem)warn('Браузер не сохранил запись. До закрытия файла откройте «Журнал» и скачайте копию.');
+ if(conflict)warn('Конфликт записей или замена журнала в другой вкладке. Автосохранение здесь остановлено. Скачайте копию этой вкладки из журнала до обновления страницы. Сохранённый вариант остался в браузере.');
+ $('#status').textContent=conflict||mem?'Сохраните копию':foreignSQL?'Записи объединены. Обновите страницу, чтобы увидеть изменения другой вкладки.':'Сохранено в этом браузере'
+}
+function serialSQL(action){
+ if(!navigator.locks)return action();
+ pendingSQL++;
+ return navigator.locks.request(key,()=>{try{action()}finally{pendingSQL--}}).catch(()=>{mem=true;sqlWarning()})
+}
+function newRevision(){return Date.now()+':'+Math.random()}
+function save(){
+ if(page>0)recordPlace();
+ if(mem||conflict){sqlWarning();return}
+ const mine=cloneSQL(state),before=shownSQL;
+ shownSQL=mine;
+ serialSQL(()=>{
+  if(mem||conflict)return;
+  try{
+   const raw=localStorage.getItem(key)||'';
+   let next=mine;
+   if(raw!==saved||foreignSQL){
+    try{
+     const other=JSON.parse(raw);
+     if(!valid(other)||other.sqlGeneration!==mine.sqlGeneration)throw Error();
+     next=cloneSQL(mergeSQL(baseSQL,before,mine,other));
+     if(!valid(next))throw Error()
+    }catch{conflict=true;sqlWarning();return}
+   }
+   const rev=newRevision(),data=JSON.stringify({...next,rev});
+   localStorage.setItem(key,data);
+   foreignSQL=foreignSQL||raw!==saved;
+   saved=data;state.rev=rev;baseSQL=mine;
+   if(readRoute&&mine.course?.last===readRoute&&!previewing)writeReading('main',mine.course.last)
+  }catch{mem=true}
+  sqlWarning()
+ })
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const raw=readLocal(key)||'';
+ if(raw===saved)return;
+ try{
+  if(!raw||JSON.parse(raw).sqlGeneration!==state.sqlGeneration)throw Error();
+  $('#status').textContent='Есть изменения в другой вкладке. Независимые записи объединятся при сохранении.'
+ }catch{conflict=true;sqlWarning()}
+});
 const item=id=>state.items[id]??={sql:tasks[id].starter,help:0,log:[],pred:[],note:'',first:null,ok:false,feedback:false};
 const ids=new Set([...solo,...review,...extras()]);
 const sum=(s,ks)=>s.cols.map((k,i)=>ks.includes(k)?i:-1).filter(i=>i>=0);
@@ -2468,6 +2545,7 @@ function nav(){
 
 $('#toc').onchange=e=>location.hash=e.target.value;
 function show(){
+ $('.sqlResetDone')?.remove();
  if($('#plateViewer').open)$('#plateViewer').close();
  if(scrollFrame){cancelAnimationFrame(scrollFrame);scrollFrame=0}
  if($('#panel').open)$('#panel').close();
@@ -2486,11 +2564,12 @@ function show(){
  all('main>.view').forEach(d=>d.hidden=d.id!==view+'View');
  $('#pager').hidden=$('#local').hidden=$('#crumbs').hidden=!page;
  document.body.dataset.view=view;
- all('#global a').forEach(a=>{const yes=a.getAttribute('href')==='#'+(zn?'intro-1':nowCourse?'course':tool?hash:view);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('[data-intro-home]').href=zeroBook.resume();
+ all('#global a').forEach(a=>{const yes=zn?a.hasAttribute('data-intro-home'):a.getAttribute('href')==='#'+(nowCourse?'course':tool?hash:view);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title='БАЗА · SQL — '+(page?paths[page-1]:view==='course'?'Программа':view==='dictionary'?'Словарь':'Учебник с нуля');
  const restore=page&&jumpBack&&cursor?.page===page?{...cursor}:page&&earlier?.page===page?{...earlier}:null;jumpBack=false;
  if(page){
-  if(!previewing){  state.page=page;if(state.course?.last){state.course.last='';save()}}
+  if(!previewing){state.page=page;if(state.course)state.course.last='';writeReading('main','')}
   if(restore?.task&&Object.hasOwn(tasks,restore.task))state.sub[page]=restore.task;
   if(page>=3)exercisePage();
   nav()
@@ -2508,6 +2587,7 @@ function show(){
  rememberPosition();
  if(page&&jumpTo===page){jumpTo=0;requestAnimationFrame(()=>goMissing(page))}
  addReadingTools(hash);
+ shownSQL=cloneSQL(state);
  if(mem||conflict)$('#status').textContent='Сохраните копию';else $('#status').textContent=saved?'Записи сохранены в этом браузере':location.protocol==='file:'?'Учебник работает без сети':''
 }
 document.addEventListener('click',e=>{
@@ -2713,20 +2793,20 @@ function lab(id){
  hints(t,a);tools(t,a);if(a.snapshot){$('#busy').textContent='Последняя проверка сохранена.';output(t,a)}
 }
 function hints(t,a){
- const box=$('#help');let h=a.help;
+ const box=$('#help');const h=a.log.length?a.help:Math.min(a.help,3);
  if(t.diagnosis&&!answered(t)){box.innerHTML='';return}
  const help=['','Опишите одну строку словами. Решите, какие два её свойства нужны в ответе, и найдите их имена над русскими подписями в исходной таблице.','После SELECT укажите имена в нужном порядке через запятую. После FROM запишите источник. Чтобы сохранить все события, оставьте только эти две части.','SELECT '+t.keys[0]+', …\nFROM '+t.spec.name+';','SELECT '+t.keys.join(', ')+'\nFROM '+t.spec.name+';'];
  box.innerHTML=`${h?'<p class="minor">Помощь · уровень '+h+' из 4</p><div class="hint '+(h>=3?'sql-sample':'')+'">'+(h>=3?colourSQL(help[h],t.spec):esc(help[h]))+'</div>':''}
- ${!a.complete&&h<4?'<button id="hint">'+(h===3?'Открыть полный разбор':h?'Ещё подсказка':'Нужна подсказка')+'</button>':''}
+ ${!a.complete&&h===3&&!a.log.length?'<p class="minor">Полный разбор откроется после первой проверки Вашего запроса.</p>':!a.complete&&h<4?'<button id="hint">'+(h===3?'Открыть полный разбор':h?'Ещё подсказка':'Нужна подсказка')+'</button>':''}
  ${ids.has(t.id)&&!a.complete?'<small>'+(h?(page===5?'Это тренировка. Для зачёта выберите другой вариант без подсказки.':'Помощь отмечена в журнале.'):(page===5?'Подсказка сделает этот вариант тренировочным. Для зачёта можно взять новый.':'Помощь отмечается в журнале.'))+'</small>':''}`;
  on('#hint',()=>{markHelp(a,h+1);hints(t,a);if(a.snapshot)output(t,a);$('#help').scrollIntoView({block:'nearest'})})
 }
 function tools(t,a){
- const prompt='Я изучаю выбор столбцов в PostgreSQL. На вымышленных данных таблицы '+t.spec.name+' ('+t.spec.cols.join(', ')+') мне нужно выполнить задачу. '+t.goal+' Мой прогноз — '+
- (a.first?a.first.join(' / '):'…')+'. Мой запуск — '+(a.snapshot?.sql||a.sql)+'. Данные — '+JSON.stringify(t.spec.sets[0])+'. Ответ базы — '+JSON.stringify(a.snapshot?.results?.[0]||{})+'. Обратная связь — '+(a.snapshot?.check?.find(x=>x.kind!=='ok')?.text||'сверяю объяснение')+'. Задай один наводящий вопрос. Не присылай готовый запрос. После моего объяснения предложи способ проверки на другой строке.';
+ const prompt='Базье, я осваиваю SQL с нуля. Разобрал смысл строки, SELECT и FROM. Проверяю выбор столбцов в PostgreSQL. На вымышленных данных таблицы '+t.spec.name+' ('+t.spec.cols.join(', ')+') мне нужно выполнить задачу. '+t.goal+' Мой прогноз — '+
+ (a.first?a.first.join(' / '):'…')+'. Мой запуск — '+(a.snapshot?.sql||a.sql)+'. Данные — '+JSON.stringify(t.spec.sets[0])+'. Ответ базы — '+JSON.stringify(a.snapshot?.results?.[0]||{})+'. Обратная связь — '+(a.snapshot?.check?.find(x=>x.kind!=='ok')?.text||'сверяю объяснение')+'. Задай один наводящий вопрос. Не присылай готовый запрос. Дождись моего объяснения. Предложи проверить одну другую строку, а затем дай мне новую задачу на иных данных без решения.';
  $('#toolbox').innerHTML=`<div class="prose"><details><summary>Запись в журнал · как я проверяю себя</summary><div class="pad"><label for="note">С какими данными я сверился? Чего не видно в ответе?</label><textarea id="note" maxlength="1500" rows="3" placeholder="Напишите своими словами…">${esc(a.note)}</textarea><p class="minor">Запись сохранится в журнале. Оцените объяснение самостоятельно или покажите преподавателю.</p></div></details>
- <details><summary>Углубиться с внешним ИИ</summary><div class="pad">${a.log.length?
- '<p>Добавьте своё расхождение. Используйте только учебные сведения. Готовую формулировку можно скопировать и передать вручную. Если берёте подсказку до завершения задачи, отметьте помощь.</p><textarea id="ask" rows="6">'+esc(prompt)+'</textarea><div class="row"><button id="copy">Скопировать вопрос</button><button id="helped">Получил подсказку</button></div><p role="status" id="copied"></p>':'После первой попытки здесь появится вопрос для разбора. '}Никакие данные автоматически не отправляются.</div></details></div>`;
+ <details><summary>Базье · как проверить попытку</summary><div class="pad">${a.log.length?
+ '<p>Выберите одну строку источника. Какие два значения должны остаться и в каком порядке? Сверьте с ответом базы. Если нужен внешний ИИ, проверьте текст и уберите личные данные. Готовую формулировку можно скопировать и передать вручную. Если берёте подсказку до завершения задачи, отметьте помощь.</p><textarea id="ask" rows="6">'+esc(prompt)+'</textarea><div class="row"><button id="copy">Скопировать вопрос</button><button id="helped">Получил подсказку</button></div><p role="status" id="copied"></p>':'После первой попытки здесь появится вопрос для разбора. '}Никакие данные автоматически не отправляются.</div></details></div>`;
  $('#note').oninput=e=>{a.note=e.target.value;save()};
  on('#helped',()=>{markHelp(a,1);hints(t,a);$('#copied').textContent=a.complete?'Предыдущий результат сохранён.':'Помощь записана.'});
  on('#copy',async()=>{let e=$('#ask');e.select();try{await navigator.clipboard.writeText(e.value);$('#copied').textContent='Вопрос скопирован.'}catch{$('#copied').textContent='Текст выделен. Нажмите Ctrl + C или выберите «Копировать».'}})
@@ -2750,7 +2830,7 @@ async function run(id){
  a.snapshot={sql,results:val.results,check,ok};if(t.diagnosis&&!a.original)a.original=a.snapshot;a.feedback=false;
  $('#sql').readOnly=false;$('#reset').hidden=false;$('#run').textContent='Выполнить и проверить';
  $('#busy').textContent=ok?'Ответ получен. Проверка ниже.':'Сравните результат с исходными данными ниже.';
- save();output(t,a);tools(t,a);
+ save();hints(t,a);output(t,a);tools(t,a);
  scrollToVerdict();
 }
 function viewTable(r){
@@ -2954,18 +3034,18 @@ function showLog(){
  const caption=['Смысл строки','Устройство запроса','Работа с чеками','Запрос с чистого листа','Решение без подсказки','Пять повторений'];
  modal('Журнал работы',`<div class="zManage"><a href="#intro-8">Как управлять записями</a><button type="button" data-sql-reset>Сбросить прогресс</button></div><p class="minor">Введение · прочитано ${state.introduction?.read.length||0} из 8 разделов. Отметки ведутся отдельно от 24 глав.</p><h2>Первая глава</h2><p>Первый прогноз сохраняется отдельно. Можно исправлять ошибки самостоятельно. Подсказки учитываются в зачёте пятого шага. Письменные заметки остаются для самопроверки.</p>
  <div class="track">${caption.map((v,i)=>`<div>${passedPage(i+1)?'✓':'○'} ${v}</div>`).join('')}</div><p>${state.start?'Начало отсчёта — '+T(state.start):'Отсчёт до повторения начнётся после завершения одной задачи на шаге 5.'}</p>
- <h3>Как сохранить работу</h3><p>Записи остаются в этом браузере, если он позволяет хранение для локального файла. При перемещении файла, смене браузера и очистке данных они могут пропасть. Для переноса нажмите «Скачать копию». В новом файле откройте «Журнал» и нажмите «Восстановить из копии». В копию входят записи введения, запросы, отметки и заметки. Загруженный файл CSV, запрос к нему и временные черновики опытов в карточках функций сохраняйте отдельно.</p>
+ <h3>Как сохранить работу</h3><p>Записи остаются в этом браузере, если он позволяет хранение для локального файла. При перемещении файла, смене браузера и очистке данных они могут пропасть. Для переноса нажмите «Скачать копию». В новом файле откройте «Журнал» и нажмите «Восстановить из копии». В копию входят отметки чтения и последние ответы введения, сохранённые попытки, прогнозы, помощь, зачёты, заметки, повторения, черновики глав и свободного редактора на учебных данных. Переносятся раздел введения, шаг главы 01 и последнее место в главах 02–25 с прокруткой и раскрытыми блоками. На другом экране ориентиром служит учебный блок. Старые копии без позиции откроют начало сохранённого шага.</p><p>Тема остаётся на устройстве. CSV и запрос к нему, временные черновики карточек функций и экран разового запуска в копию не входят. JSON содержит Ваш текст, храните его у себя.</p>
  <div class="row"><button class="prime" id="download">Скачать копию</button><button id="load">Восстановить из копии</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="stateMsg" role="status"></p>
  ${academy.log()}<h3>Глава 01 · попытки</h3>${log||'<p>Пока нет запусков.</p>'}
  <details><summary>Ответы на вопросы</summary><div class="pad">${Object.entries(state.quiz).map(([k,res])=>{const id=k.slice(4);const t=Object.hasOwn(tasks,id)?tasks[id]:null;const q=quizzes[k]||t?.why||t?.diagnosis;return Array.isArray(q)?'<p><b>'+esc(q[0])+'</b><br>'+res.map(v=>v===q[3]?'✓ верно':'× ещё раз').join(' → ')+'</p>':''}).join('')||'Ответов ещё нет.'}</div></details>`);
  on('#download',downloadSQLJournal);
  on('#load',()=>$('#file').click());
  $('#file').onchange=async ev=>{
-  const f=ev.target.files[0];if(!f)return;
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;
   try{
    if(f.size>64e6)throw Error();
    const value=JSON.parse(await f.text());
-   if(!valid(value))throw Error();
+   if(!valid(value)||!validPlaces(value))throw Error();
    if(conflict){$('#stateMsg').textContent='Перед восстановлением скачайте текущую копию и обновите страницу.';return}
    if(!confirm('Заменить текущие записи данными из копии? Перед заменой можно отменить и скачать текущий журнал.'))return;
    restoreSQLJournal(upgrade(value));
@@ -3051,7 +3131,7 @@ function home(){
  
 }
 function guide(){
- modal('Как заниматься',`<h2>Как устроен курс</h2><p>Если Вы впервые открыли учебник, начните с <a href="#intro-1">введения</a>. Там восемь разделов, готовый запрос для запуска и примеры с ручной проверкой. Под иллюстрацией на главной нажмите «К примеру» и пройдите путь от чека до ответа. В программе 24 главы и выпускная работа. После первой в каждой есть разбор, готовый пример, изменение, поиск ошибки, самостоятельное задание и вывод. После запусков отвечайте на вопросы. Для повторения оставьте дополнительную задачу на следующий день. Прогресс и черновики сохраняются в журнале.</p><h3>Начните с чека № 101</h3>
+ modal('Как заниматься',`<h2>Как устроен курс</h2><p>Если Вы впервые открыли учебник, начните с <a href="${zeroBook.resume()}">введения</a>. Там восемь разделов, готовый запрос для запуска и примеры с ручной проверкой. Под иллюстрацией на главной нажмите «К примеру» и пройдите путь от чека до ответа. В программе 24 главы и выпускная работа. После первой в каждой есть разбор, готовый пример, изменение, поиск ошибки, самостоятельное задание и вывод. После запусков отвечайте на вопросы. Для повторения оставьте дополнительную задачу на следующий день. Прогресс и черновики сохраняются в журнале.</p><h3>Начните с чека № 101</h3>
  <ol class="how"><li><b>Найдите покупку.</b> Сложите цены товаров. Сравните строки журнала чеков и журнала позиций.</li>
  <li><b>Выберите столбцы.</b> Посмотрите, как превратить просьбу на русском в запрос. Нажмите на любое слово или знак для объяснения.</li>
  <li><b>Запустите пример.</b> В ответе нажмите на сумму чека № 101. Затем замените один столбец. Перед запуском можно предположить, сколько будет строк.</li>
@@ -3061,7 +3141,7 @@ function guide(){
  <p>Во вкладке «Функции» изучайте названия и проверяйте применение. Для свободной практики откройте «Редактор», для запоминания команд — «Словарь» и «Карточки команд». На телефоне эти разделы есть в меню. Для переноса прогресса откройте «Журнал» и скачайте копию. В новом файле выберите «Журнал» → «Восстановить из копии». Для удаления записей в журнале есть отдельная кнопка «Сбросить прогресс».</p>${academy.choose()}`)
 }
 
-on('#menubtn',()=>modal('Меню',`<div class="drawer"><a href="#home">${icon('home')} Главная</a><a href="#intro-1">${icon('open')} Введение в SQL</a><a href="#course">${icon('list')} Оглавление</a><a href="#functions">${icon("code")} Функции и тренировка</a><a href="#dictionary">${icon('open')} Словарь</a><a href="#cards">${icon("repeat")} Карточки команд</a><a href="#free">${icon("terminal")} Свободный редактор</a><button id="mLog">${icon('log')} Журнал и сохранение</button><button type="button" data-sql-reset>${icon("repeat")} Сбросить прогресс</button><button id="mGuide">${icon('info')} Как заниматься</button><a href="#6">${icon('repeat')} Повторение</a></div>`));
+on('#menubtn',()=>modal('Меню',`<div class="drawer"><a href="#home">${icon('home')} Главная</a><a href="${zeroBook.resume()}">${icon('open')} Введение в SQL</a><a href="#course">${icon('list')} Оглавление</a><a href="#functions">${icon("code")} Функции и тренировка</a><a href="#dictionary">${icon('open')} Словарь</a><a href="#cards">${icon("repeat")} Карточки команд</a><a href="#free">${icon("terminal")} Свободный редактор</a><button id="mLog">${icon('log')} Журнал и сохранение</button><button type="button" data-sql-reset>${icon("repeat")} Сбросить прогресс</button><button id="mGuide">${icon('info')} Как заниматься</button><a href="#6">${icon('repeat')} Повторение</a></div>`));
 $('#body').addEventListener('click',e=>{if(e.target.closest('#mLog')){$('#panel').close();showLog()}if(e.target.closest('#mGuide')){$('#panel').close();guide()}});
 const glossary=[
  ['SQL','Язык, на котором формулируют запросы к базе данных. Произносится «эс-кью-эл».',2],
@@ -3105,7 +3185,7 @@ function fullValid(o){
  const txt=x=>x===undefined||typeof x==='string'&&x.length<40000;
  const ans=x=>x===undefined||[0,1].includes(x);
  if(o?.terms!==undefined&&(!record(o.terms)||!Object.entries(o.terms).every(([key,item])=>/^[01]_\d{1,3}$/.test(key)&&Array.isArray(item)&&item.length===2&&item.every(num)&&item[0]<=5)))return false;
- if(!record(o)||(o.review!==undefined&&(!record(o.review)||Object.values(o.review).some(x=>typeof x!=='boolean')))||!record(o.ch)||typeof o.last!=='string'||(o.last&&!/^c(0[2-9]|1\d|2[0-5])(-[1-6])?$/.test(o.last)))return false;
+ if(!record(o)||(o.review!==undefined&&(!record(o.review)||Object.values(o.review).some(x=>typeof x!=='boolean')))||!record(o.ch)||typeof o.last!=='string'||(o.last&&!/^c(?:(?:0[2-9]|1\d|2[0-4])(?:-[1-6])?|25(?:-[46])?)$/.test(o.last)))return false;
  if(!validExtra(o))return false;
  if(o.v3!=null){
   const d=o.v3,u=d.practice;
@@ -3872,29 +3952,79 @@ function positionShape21(){
  if(!$('#recallHost'))return '';
  return all('#fContent details').map(e=>e.id||e.firstElementChild?.textContent?.trim().slice(0,48)||'').join('|')
 }
+const anchorNodes=()=>all('#fContent h1,#fContent article[id],#fContent [id^="topic"],#fContent .guide,#fContent .labScene,#fContent .fSource,#fContent .editor,#fContent #sql,#fContent #fRun,#fContent #fHelp,#fContent #fFollow,#fContent #transferArea,#fContent #transferSQL,#fContent #fNote,#fContent #fComplete');
+function blockPosition(){
+ const list=anchorNodes(),top=lessonViewport().top;
+ let index=-1,distance=Infinity,off=0;
+ list.forEach((el,i)=>{
+  const r=el.getBoundingClientRect();
+  if(!r.height||r.bottom<=top||r.top>=innerHeight)return;
+  const d=Math.abs(r.top-top);
+  if(d<distance){distance=d;index=i;off=r.top}
+ });
+ return {index,off}
+}
+const pixelSQL=v=>Number.isFinite(v)&&Math.abs(v)<=1e7;
+function validPoint(p,route){
+ const list=a=>Array.isArray(a)&&a.length<=2048;
+ return !!p&&p.v===1&&courseRoute(route)&&p.route===route&&pixelSQL(p.y)&&p.y>=0&&
+  pixelSQL(p.width)&&p.width>0&&pixelSQL(p.height)&&p.height>0&&
+  Number.isInteger(p.index)&&p.index>=-1&&p.index<=4096&&pixelSQL(p.off)&&
+  typeof p.shape==='string'&&p.shape.length<=60000&&pixelSQL(p.inner)&&
+  list(p.open)&&p.open.every(i=>Number.isInteger(i)&&i>=0&&i<2048)&&
+  list(p.tables)&&p.tables.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(pixelSQL))
+}
+function validPlaces(value){
+ const p=value.sqlPosition,b=value.sqlBookmark;
+ return (p==null||validPoint(p,value.course?.last))&&
+  (b==null||Number.isInteger(b.page)&&b.page>=1&&b.page<=6&&pixelSQL(b.y)&&b.y>=0&&
+   (b.task==null||typeof b.task==='string'&&(!b.task||Object.hasOwn(tasks,b.task)))&&
+   (b.anchor==null||['#introquiz','#theoryquiz','#projection','#lab','#sql','#result','#why','#toolbox'].includes(b.anchor)&&pixelSQL(b.off)))
+}
+let lastPoint=null;
 function rememberPosition(){
- if(!sqlPositionWritable())return;
- if(!readRoute||conflict||!$('#fContent'))return;
+ if(!readRoute||previewing||!$('#fContent'))return;
  const open=all('#fContent details').flatMap((e,i)=>e.open?[i]:[]);
- const data={shape:positionShape21(),y:scrollY,route:readRoute,open,inner:$('#sql')?.scrollTop||0,tables:all('#fContent .scroll').map(e=>[e.scrollLeft,e.scrollTop])};
- try{sessionStorage.setItem(posKey+readRoute,JSON.stringify(data));localStorage.setItem(posKey,JSON.stringify(data))}catch{}
+ const data=lastPoint={v:1,route:readRoute,shape:positionShape21(),y:Math.max(0,scrollY),
+  width:innerWidth,height:innerHeight,...blockPosition(),open,inner:$('#sql')?.scrollTop||0,
+  tables:all('#fContent .scroll').map(e=>[e.scrollLeft,e.scrollTop])};
+ if(!sqlPositionWritable())return;
+ stashPosition(data)
+}
+function stashPosition(p){
+ const data=JSON.stringify({...p,generation:state.sqlGeneration});
+ try{sessionStorage.setItem(posKey+p.route,data)}catch{}
+ try{localStorage.setItem(posKey,data)}catch{}
+}
+function positionFor(hash){
+ if(lastPoint?.route===hash)return lastPoint;
+ for(const source of [()=>sessionStorage.getItem(posKey+hash),()=>readLocal(posKey)])try{
+  const p=JSON.parse(source());
+  if(p?.route!==hash||p.generation!==state.sqlGeneration)continue;
+  if(p.v===undefined)Object.assign(p,{v:1,index:-1,off:0,width:innerWidth,height:innerHeight});
+  if(validPoint(p,hash))return p
+ }catch{}
+ return null
 }
 function restorePosition(hash,now){
  readRoute=now?hash:'';
  if(!now){openTopic=null;return}
- if($('#recall21')){
-   const section=$('#recall21');section.open=true;
-   scrollTo(0,0);openTopic=null;return
+ const p=positionFor(hash);
+ if($('#recall21')&&(!p||p.shape!==positionShape21())){
+  $('#recall21').open=true;scrollTo(0,0);openTopic=null;return
  }
- try{
-  const p=JSON.parse(sessionStorage.getItem(posKey+hash)||readLocal(posKey)||'null');
-  if(p?.route===hash&&Number.isFinite(p.y)&&(!$('#recallHost')||p.shape===positionShape21())){
-   all('#fContent details').forEach((e,i)=>e.open=p.open.includes(i));
-   all('#fContent .scroll').forEach((e,i)=>{if(p.tables[i])e.scrollTo(...p.tables[i])});
-   if($('#sql'))$('#sql').scrollTop=p.inner;
-   scrollTo(0,p.y)
+ if(p&&(!$('#recallHost')||p.shape===positionShape21())){
+  all('#fContent details').forEach((e,i)=>e.open=p.open.includes(i));
+  all('#fContent .scroll').forEach((e,i)=>{if(p.tables[i])e.scrollTo(...p.tables[i])});
+  if($('#sql'))$('#sql').scrollTop=p.inner;
+  let y=p.y;
+  const node=anchorNodes()[p.index];
+  if(y>0&&node?.offsetHeight&&(p.width!==innerWidth||p.height!==innerHeight)){
+   const target=Math.min(innerHeight*.6,Math.max(lessonViewport().top,p.off));
+   y=node.getBoundingClientRect().top+scrollY-target
   }
- }catch{}
+  scrollTo(0,y)
+ }
  if(openTopic!==null){
   if(openTopic>=0)$('#topic'+openTopic)?.scrollIntoView({block:'start'});else scrollTo(0,0);
   openTopic=null
@@ -3948,7 +4078,7 @@ function previewNav(){
  const b=document.createElement('div');b.className='row previewMarker';
  b.innerHTML='<span>Справочный просмотр · закладка сохранена</span>'+academy.choose()+'<button>Продолжить отсюда</button>';
  at.append(b);
- b.querySelector('button').onclick=()=>{previewing=false;nextPreview=false;b.remove();if(page){state.course.last='';state.page=page;recordPlace()}else state.course.last=location.hash.slice(1);save()}
+ b.querySelector('button').onclick=()=>{previewing=false;nextPreview=false;b.remove();if(page){state.course.last='';state.page=page;recordPlace()}else state.course.last=location.hash.slice(1);writeReading('main',state.course.last);rememberPosition()}
 }
 function tableReader(d){
  const rows=[...d.querySelectorAll('tbody tr')],head=[...d.querySelectorAll('thead th')];
@@ -4201,15 +4331,37 @@ function comparePrediction(a,t){
 function brief(r){return r.error?r.error:JSON.stringify({columns:r.cols,rows:r.rows.slice(0,8),total:r.n}).slice(0,1500)}
 function setupAI(n,k,c,a,t,mark){
  const node=$('#courseAI');if(!node)return;
- node.innerHTML=`<details><summary>Разобрать с внешним ИИ</summary><div class="pad"><p>Сначала сделайте попытку. После запуска можно скопировать свой запрос и результат. Удалите личные данные. Ничего не отправляется автоматически.</p>
+ const question=n===3&&k===2?'Что даст сравнение неизвестной суммы с числом? Какое значение условия пропускает WHERE?':({
+  3:'Как поступить со строкой ровно на границе условия? А если значение неизвестно?',
+  4:'Какие одинаковые строки обозначают разные события? Что задаёт порядок при равенстве?',
+  5:'На каком шаге можно потерять дробную часть цены? Когда деление не определено?',
+  6:'От какой величины Вы берёте процент? Что произойдёт при нулевой базе?',
+  7:'Чем отличаются число строк, число заполненных значений и число разных чеков?',
+  9:'Какие операции нужны в числителе, а какие в знаменателе?',
+  15:'Чей часовой пояс задаёт день и куда попадёт следующая полночь?',
+  8:'Какие строки образуют одну группу? Что войдёт в её итог?',
+  12:'Сколько пар получится для одного ключа? Что станет со строкой без пары?',
+  13:'Сколько раз нужен один код? Что изменится, если в одном канале встретится неизвестный код?',
+  14:'Какую строку Вы считаете один раз? На каком шаге она может повториться?',
+  18:'Что определяет порядок строк внутри группы при равенстве значений?',
+  25:'Возьмите один магазин и одну неделю. Какую строку ожидаете при отсутствии продаж?'
+ })[n]||'Что означает одна строка результата? Проследите за одним событием от исходной таблицы до ответа.';
+
+ node.innerHTML=`<details><summary>Базье · как проверить попытку</summary><div class="pad"><p>${a.lastResponse?esc(question):'Сначала выполните свой запрос.'}</p><p>Для разбора с внешним ИИ проверьте текст и уберите личные данные. Ничего не отправляется автоматически.</p>
  <label>Что непонятно?<input id="aiFocus" placeholder="Например, откуда взялся повтор"></label><button id="aiPrep">Подготовить вопрос</button>
- <textarea id="aiText" rows="10" hidden aria-label="Вопрос для ИИ"></textarea><div class="row"><button id="aiCopy" hidden>Скопировать</button><button id="aiUsed">Получил подсказку</button></div><p role="status" id="aiStatus"></p></div></details>`;
+ <textarea id="aiText" rows="10" hidden aria-label="Вопрос для ИИ"></textarea><div class="row"><button id="aiCopy" hidden>Скопировать</button><button id="aiUsed" ${a.lastResponse?'':'hidden'}>Получил подсказку</button></div><p role="status" id="aiStatus"></p></div></details>`;
  const field=$('#aiText'),msg=$('#aiStatus');
  on('#aiPrep',()=>{
   if(!a.lastResponse){msg.textContent='Сначала выполните свой запрос.';return}
-  field.value=['Я изучаю PostgreSQL. Помоги понять логику без готового SQL. Сначала задай один наводящий вопрос о детализации, затем предложи вручную проверить одну строку. После моего ответа дай похожую задачу на других данных.',
-  'Тема — '+title(n),t.goal,'Таблицы и первые строки — '+JSON.stringify(c.tables.map(t=>[t.name,t.cols,t.rows.slice(0,8)])),
-  'Мой прогноз — '+(a.expectedRows??'')+' '+(a.forecast||''),'Мой последний запуск — '+a.previewSQL,'Результат — '+a.lastResponse,'Вопрос — '+($('#aiFocus').value||'Как проверить ход решения?')].join('\n');
+  const last=a.log.at(-1),checked=!a.preview&&last?.sql===a.previewSQL;
+  field.value=['Базье, я изучаю PostgreSQL с нуля. Разбираю свою попытку. Не выдавай готовый SQL, правильную таблицу или фрагмент решения.',
+   'Глава — '+title(n)+'. Опора из предыдущих глав — '+deps[n].map(title).join(', ')+'.',t.goal,
+   'Учебные таблицы и первые строки А — '+JSON.stringify(c.tables.map(t=>[t.name,t.cols,t.rows.slice(0,8)])),
+   'Мой прогноз — '+([a.expectedRows,a.forecast].filter(Boolean).join(' ')||'не записан'),
+   'Мой последний запуск — '+a.previewSQL,'Результат А — '+a.lastResponse,
+   checked?'Итог проверки — '+(a.checkedSet||'')+' '+last.text:'Запуск на данных А, без общей оценки.',
+   'Мой вопрос — '+($('#aiFocus').value.trim()||question),
+   'Задай один наводящий вопрос и дождись моего ответа. Затем помоги проверить одну строку вручную. В конце предложи новую задачу на других данных без решения.'].join('\n');
   field.hidden=$('#aiCopy').hidden=false;msg.textContent='Просмотрите текст перед копированием.'
  });
  on('#aiUsed',()=>{a.help=Math.max(1,a.help||0);save();mark();msg.textContent='Помощь отмечена в журнале.'});
@@ -4237,12 +4389,14 @@ function walk(t){
  return `<details class="trace"><summary>Разбор эталона по частям</summary><div class="pad">${pre(t.sql)}<p>Для каждого SELECT пройдите подходящие шаги отдельно. Это смысл запроса. Физический план может отличаться.</p>${classes.filter(([r])=>r.test(t.sql)).map(([,word,d])=>'<p><code>'+word+'</code> '+esc(d)+'</p>').join('')}${t.bug?'<p><b>Ловушка.</b> '+fmt(t.bug)+'</p>':''}</div></details>`
 }
 function addRuleHelp(n){
- const button=document.createElement('button');button.textContent='Задать вопрос по правилу';
+ const button=document.createElement('button');button.textContent='Базыч · задать вопрос по правилу';
  button.onclick=()=>{
   const c=n===1?null:chap(n),titles=c?c.lesson.map(x=>x[0]):['Чек и позиция','SELECT и FROM'];
-  modal('Разбор с внешним ИИ',`<label>Какое правило разобрать?<select id="rulePick">${titles.map((h,i)=>'<option value="'+i+'">'+esc(h)+'</option>').join('')}</select></label><p>Запишите своими словами, где теряется смысл. Скопируйте вопрос и передайте его в выбранный чат самостоятельно.</p><textarea id="ruleText" rows="10" aria-label="Вопрос об изучаемом правиле"></textarea><button id="ruleCopy">Скопировать вопрос</button><p id="ruleMsg" role="status"></p>`);
+  modal('Базыч · разбор правила',`<label>Какое правило разобрать?<select id="rulePick">${titles.map((h,i)=>'<option value="'+i+'">'+esc(h)+'</option>').join('')}</select></label><p>Сначала найдите одну строку в разобранном примере и проследите, что с ней происходит. Для разбора с ИИ дополните вопрос и скопируйте его в выбранный чат. Учебник ничего не отправляет.</p><textarea id="ruleText" rows="10" aria-label="Вопрос об изучаемом правиле"></textarea><button id="ruleCopy">Скопировать вопрос</button><p id="ruleMsg" role="status"></p>`);
   const select=$('#rulePick'),field=$('#ruleText');
-  select.onchange=()=>{field.value=['Изучаю PostgreSQL с нуля. Тема — '+titles[+select.value]+'.',c?c.lesson[+select.value][1]:'В магазине две позиции по 90 и 60 рублей в одном чеке.','Сначала выясни, какое действие мне непонятно. Дай таблицу из трёх строк и попроси меня предсказать ответ. После моей попытки объясни ошибку и дай новую задачу. Готовый запрос за меня не пиши.'].join('\n\n')};
+  select.onchange=()=>{field.value=['Базыч, изучаю PostgreSQL с нуля. Глава — '+title(n)+'. Тема — '+titles[+select.value]+'.',
+   'Опора из учебника — '+(n>1?deps[n].map(title).join(', '):'одна покупка, две позиции по 90 и 60 рублей')+'.',
+   'Мой вопрос — где это правило меняет результат?','Сначала выясни, какое действие мне непонятно. Объясни смысл на другом примере с тремя строками и попроси меня предсказать ответ. Не давай готового решения или результата. После моей попытки объясни ошибку и дай новую задачу. Готовый запрос за меня не пиши.'].join('\n\n')};
   select.onchange();on('#ruleCopy',async()=>{field.select();try{await navigator.clipboard.writeText(field.value);$('#ruleMsg').textContent='Вопрос скопирован.'}catch{$('#ruleMsg').textContent='Скопируйте выделенный текст вручную.'}})
  };
  return button
@@ -4422,7 +4576,7 @@ function mount(n,k){
  document.title=title(n)+' · БАЗА SQL';
  $('#fView').innerHTML='<div id="fNavigation"></div><div id="fContent"></div><div id="fPager"></div>';
  if(k===0)theory(n,c,z);else if(k===6)report(n,c,z);else practice(n,k,c,z);
- navigation(n,k);pager(n,k);save();if(n===11)markSpaces()
+ navigation(n,k);pager(n,k);if(!previewing)writeReading('main',course().last);if(n===11)markSpaces()
  if(k>0)insertLessonRef(n,k,c);mount3(n,k,c,z);
 }
 function theory(n,c,z){
@@ -4644,7 +4798,7 @@ function practice(n,k,c,z){
  const area=$('#sql'),result=$('#fResult'),btn=$('#fRun'),predict=$('#fPrediction');
  window.mountSQLInk(area,sourceSpec);
  all('#fContent .fTableTabs [data-tab]').forEach((b,i)=>b.onclick=()=>{
-  all('#fContent .fTableTabs [data-tab]').forEach((e,j)=>e.setAttribute('aria-pressed',String(j===i)));all('#fContent .labgrid .fTable').forEach((e,j)=>e.hidden=j!==i);a.tab=i;save();
+  all('#fContent .fTableTabs [data-tab]').forEach((e,j)=>e.setAttribute('aria-pressed',String(j===i)));all('#fContent .labgrid .fTable').forEach((e,j)=>e.hidden=j!==i);a.tab=i;
  });
  function mark(){
   $('#fMark').textContent=(a.again3?'Прежний запрос требует исправления. '+a.again3:pending3(n).some(x=>x.k===k)?'Проверки изменились. Повторите запуск или проверьте прежний запрос в журнале.':a.solved&&a.edition!==edition21?'Есть прежнее решение · запустите новые проверки':a.passed&&a.choice!==t.check[3]?'Сверьте новый ответ на вопрос':has(n,k)?(a.sql===a.solved?'✓ Задание выполнено':'✓ Сохранён прежний зачёт · в редакторе другой текст'):a.solved&&a.sql!==a.solved?'Есть верное решение · в редакторе другой текст':a.solved?'Результат совпал · ответьте на вопрос':'Запусков — '+(a.count??a.log.length))+(a.help?' · помощь открыта':'')
@@ -4672,8 +4826,10 @@ function practice(n,k,c,z){
   const first=checks.findIndex(Boolean),ok=first<0,j=Math.max(0,first),r=results[j];
   if(ok){if(a.edition!==edition21){delete a.unassisted;delete a.free}if(k===4&&a.solved!==a.sql&&(z.critical||z.scores?.some(v=>v!=null))){z.critical=false;z.scores=Array(7).fill(null)}
   a.edition=edition21;a.solved=a.sql;a.output=results[0];a.checkedAt=Date.now();a.checked3=true;delete a.again3;a.free=!a.help||a.unassisted===a.sql;if(!a.help)a.unassisted=a.sql}
-  a.lastResponse=brief(results[0]);a.previewSQL=a.sql;
-  const message=ok?'Результат совпал с ожидаемым на всех проверенных наборах.':checks[j];
+  a.lastResponse=brief(results[0]);a.previewSQL=a.sql;a.preview=false;a.checkedSet=ok?'':series.labels[j];
+  const guidance=!ok&&!r.error&&n===3&&k===2&&r.n===0?' Сравнение неизвестной суммы с числом даёт неизвестный результат. WHERE пропускает только строки, для которых условие истинно. Как проверить сам факт отсутствия суммы?':
+   !ok&&!r.error&&[12,14].includes(n)&&k===4?' Возьмите один ключ и перечислите все пары для него. Сколько раз в них встретилась одна и та же сумма?':'';
+  const message=ok?'Результат совпал с ожидаемым на всех проверенных наборах.':checks[j]+guidance;
   a.count=(a.count??a.log.length)+1;a.log.push({sql:a.sql,at:Date.now(),ok,text:message,help:a.help||0});
   if(a.log.length>30)a.log.splice(1,1);
   predict.readOnly=true;
@@ -4753,7 +4909,7 @@ function report(n,c,z){
  <details id="transferArea" ${!isDue21(n)&&(cap||tr.sql)?'open':''}><summary>Новая задача · ${esc(other.title)}</summary><div class="pad">
  <p>${fmt(other.goal)}</p>${other.tables.map(dataTable).join('')}
  <details><summary>Столбцы и типы</summary><div class="pad">${other.tables.map(x=>'<b>'+esc(x.name)+'</b><pre>'+esc(x.cols+(x.rules||''))+'</pre>').join('')}</div></details>
- <p><b>Перед запуском.</b> ${fmt(other.explain)}</p>
+ <p><b>Перед запуском.</b> ${n===3?'Какие замеры должны попасть в отчёт? Как проверить случай, когда у камеры «В» температура неизвестна?':fmt(other.explain)}</p>
  <label for="transferSQL">Ваш SQL · без образца</label><textarea id="transferSQL" rows="8" maxlength="12000" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Напишите запрос самостоятельно">${esc(tr.sql||'')}</textarea>
  <div class="row"><button id="transferRun" class="prime">Проверить новую задачу</button><button id="transferStop" hidden>Остановить</button></div>
  <div id="transferSaved"></div><div id="transferResult" role="status"></div></div></details>
@@ -4826,7 +4982,7 @@ function report(n,c,z){
    $('#transferSaved').innerHTML=tr.solved&&(!valid||tr.sql!==tr.solved)?'<details><summary>'+(valid?'Ранее принятый запрос':'Решение до обновления · нужна перепроверка')+'</summary><div class="pad">'+pre(tr.solved)+'</div></details>':'';
    if(tr.again3&&tr.solved===area.value)out.textContent=tr.again3;
    else if(tr.last?.sql===area.value&&!tr.last.ok)out.innerHTML='<p class="fWarn">'+esc(tr.last.text)+'</p>';
-   else if(valid&&area.value===tr.solved)out.innerHTML='<p class="fGood">Результаты совпали на всех наборах · '+series.ref.length+'.</p><p>'+fmt(transferExplanation(n))+'</p>';
+   else if(valid&&area.value===tr.solved)out.innerHTML='<p class="fGood">Результаты совпали на всех наборах · '+series.ref.length+'.</p><p>'+fmt(transferExplanation(n))+'</p>'+(n===3?'<p>'+fmt(other.explain)+'</p>':'');
    else out.textContent=area.value?'Черновик. Проверьте эту редакцию.':'';
  }
  acceptedTransfer();
@@ -5501,7 +5657,7 @@ function freePractice(){
   }else{
    spec={multi:c.tables,sets:[0]};example=n===26?c.sql:n===1?right:`SELECT *\nFROM ${t.name}\nLIMIT 20;`;
   }
-  sel.value=value;remove.hidden=!csv;input.value='';notice.textContent='';if(!csv){course().freeTab=value;save()}
+  sel.value=value;remove.hidden=!csv;input.value='';notice.textContent='';if(!csv){course().freeTab=value;writeReading('free',value)}
   field.value=drafts.get(value)??example;window.mountSQLInk(field,fieldSpec(c));
   status.textContent='Можно выполнить один запрос SELECT или WITH с чтением данных.';
   chapter.hidden=!!csv;
@@ -5745,7 +5901,7 @@ function fnReviewUpdate(sync){
    sync.functions[key]=[0,Date.now(),old[2]]
   }
  }
- if(Object.keys(pending).length)save();
+ // Миграция войдёт в ближайшую учебную запись.
  return pending
 }
 function showFunctions(openID){
@@ -6113,7 +6269,7 @@ function mixed3(){
  document.title='Смешанные задачи · БАЗА SQL';
  function render(i){
   const t=quests3[i],s=banks3[t.source],m=store[i]??={};
-  d.position=i;save();
+  d.position=i;writeReading('mixed',i);
   const op=(u,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+(store[j]?.win?'✓ ':'')+(j+1)+'. '+esc(u.title)+' · после '+num(u.ch)+'</option>';
   const table3=j=>table(s.cols.split(', ').map(x=>x.split(' ')[0]),s.sets[j]);
   host.innerHTML='<section class="book3">'+tabs3()+'<h1>Выбрать самостоятельно</h1><p id="mixStats" class="minor">'+summary3()+'</p><label>Задача <select id="mixList">'+quests3.map(op).join('')+'</select></label><h2>'+esc(t.title)+'</h2><p class="lead">'+esc(t.goal)+'</p><p>'+esc(s.label)+'</p><pre>'+esc(s.name+' ('+s.cols+')')+'</pre>'+table3(0)+'<p class="minor">Сначала предскажите число строк и одну строку результата. Напишите весь запрос. Сверяются названия полей, значения, повторы и типы. '+(t.order?'Порядок строк важен.':'Порядок строк свободный.')+'</p>'+
@@ -6438,8 +6594,8 @@ const zeroBook = (() => {
   <p>После первой решённой задачи пятого шага начнётся отсчёт до повторения. Первая проверка откроется через сутки. В плане первой главы ещё четыре встречи с материалом — на 3-й, 7-й, 14-й и 30-й день. Между ними можно изучать новые темы.</p>`,
   ()=>`<p class="zLead">На первом занятии Вам понадобятся только глава 01 и журнал. Устанавливать программы и создавать учётную запись для первых запросов не потребуется.</p>
   <h2>Первый вход и возвращение</h2>
-  <p>Кнопка внизу откроет «Чек и таблица». В первой главе найдите № 101 в журнале чеков и в списке товаров. Один раз объясните вслух, почему число строк разное. Затем ответьте на два вопроса. На третьем шаге Вы запустите первый запрос в редакторе с проверкой.</p>
-  <p>Нажмите «БАЗА SQL» вверху, чтобы вернуться на главную. Кнопка продолжения ведёт к сохранённому месту в основной программе. У введения своя закладка. Чтобы вернуться к прочитанному, откройте «Введение» или выберите нужный раздел в оглавлении.</p>
+  <p>Если Вы начинаете с нуля, кнопка внизу откроет «Чек и таблица». Если уже занимались, она вернёт Вас на главную. Рядом есть ссылка на начало главы 01 без смены закладки. В первой главе найдите № 101 в журнале чеков и в списке товаров. Один раз объясните вслух, почему число строк разное. Затем ответьте на два вопроса. На третьем шаге Вы запустите первый запрос в редакторе с проверкой.</p>
+  <p>Нажмите «БАЗА SQL» вверху, чтобы вернуться на главную. Кнопка продолжения ведёт к сохранённому месту в основной программе. У введения своя закладка. При первом входе она запомнит раздел. Дальше её передвигает кнопка «Дальше» или «Продолжить отсюда». Чтобы вернуться к прочитанному, откройте «Введение» или выберите нужный раздел в оглавлении.</p>
   <h2>Где искать помощь</h2><dl class="zDef">
   <dt><a href="#course">Оглавление</a></dt><dd>Найдите главу по номеру, теме или команде. На телефоне разделы доступны через «Меню».</dd>
   <dt><a href="#dictionary">Словарь</a> и <a href="#cards">карточки команд</a></dt><dd>Уточните значение слова и попробуйте вспомнить его без подсказки.</dd>
@@ -6463,7 +6619,12 @@ const zeroBook = (() => {
  const fresh=()=>({last:1,read:[],answers:{}});
  const get=()=>state.introduction||fresh();
  const known=()=>get().read.length===8;
- const zurl=n=>'#intro-'+n;
+ const zurl=n=>'#intro-'+n, resume=()=>zurl(get().last);
+ function setIntro(n){
+  (state.introduction??=fresh()).last=n;
+  $('[data-intro-home]').href=resume();
+  writeReading('intro',n)
+ }
  const active=()=>!!(state.course?.last||stepsDone()||state.start||cursor?.page>1||state.projection?.chosen?.length||Object.keys(state.quiz).length||Object.keys(state.items).length);
  function primary(){
   if(known())return `<a class="prime go" href="#1">Начать главу 01 ${icon('forward')}</a>`;
@@ -6490,7 +6651,7 @@ const zeroBook = (() => {
    hint.textContent=known()?'Введение прочитано. Начните с чека № 101.':state.introduction?'Глава 00 · '+short[get().last-1]:'Опыт программирования не нужен. Начните в браузере.';
   }
   if(hasWork||known()){
-   top.querySelector('.callrow').insertAdjacentHTML('beforeend',`<a class="textbutton" href="${zurl(known()?1:get().last)}">${known()?'Открыть введение':state.introduction?'Введение · '+unit(get().last):'Введение'}</a>`)
+   top.querySelector('.callrow').insertAdjacentHTML('beforeend',`<a class="textbutton" href="${resume()}">${known()?'Открыть введение':state.introduction?'Введение · '+unit(get().last):'Введение'}</a>`)
   }
   const tools=document.createElement('div');tools.className='zActions';
   tools.innerHTML=`<button class="textbutton" data-zlog>${icon('log')}Журнал</button><button class="textbutton" data-sql-reset>${icon('repeat')}Сбросить прогресс</button>`;
@@ -6523,13 +6684,20 @@ const zeroBook = (() => {
   const info=$('#courseView .tools');
   info.insertAdjacentHTML('afterend',`<details class="zContents"><summary>Глава 00 · Введение в SQL <small>${get().read.length} из 8</small></summary><div class="zIndex">${links(0,true)}</div></details>`);
   const find=$('#findChapter'),box=$('#courseView .zContents');
-  function matchIntro(){const v=norm(find.value);if(!v)return;
-   const k=v.match(/^00[.,]([1-8])$/);
-   if(k||/^(?:0|00|глава 00|введение|введение в sql)$/.test(v)||v.length>=3&&names.some(t=>norm(t).includes(v))){
-    box.open=true;
-    const el=$('#findHint');
-    if(!$('#chapterList .fLesson')){ $('#chapterList>p:only-child')?.remove();el.innerHTML='Введение · <a href="'+zurl(k?+k[1]:1)+'">'+(k?names[+k[1]-1]:'Глава 00')+'</a>';}
-   }
+  const index=names.map((name,i)=>({n:i+1,name,full:norm(name),alias:norm(short[i])}));
+  function matchIntro(){
+   const v=norm(find.value),el=$('#findHint');
+   if(!v){box.open=false;return}
+   const number=v.match(/^(?:раздел\s*|№\s*)?00[.,]([1-8])(?:\s+.*)?$/);
+   const general=/^(?:0|00|глава 00|введение|введение в sql)$/.test(v);
+   const hits=index.filter(x=>number?x.n===+number[1]:general||v.length>=3&&(x.full.includes(v)||x.alias.includes(v)))
+    .sort((a,b)=>Number(b.full===v||b.alias===v)-Number(a.full===v||a.alias===v));
+   box.open=false;
+   if(!hits.length)return;
+   const count=all('#chapterList .fLesson').length;
+   const empty=$('#chapterList>p:only-child');
+   if(!count&&empty?.textContent.startsWith('Попробуйте другое слово'))empty.remove();
+   el.innerHTML='Введение · '+hits.map(x=>'<a href="'+zurl(x.n)+'">'+unit(x.n)+' · '+esc(x.name)+'</a>').join(' · ')+(count?' · Глав и работ — '+count:'')
   }
   find.addEventListener('input',matchIntro);matchIntro();
  }
@@ -6556,13 +6724,14 @@ const zeroBook = (() => {
   }
  }
  function viewLesson(n){
-  if(!state.introduction||get().last!==n){state.introduction={...get(),last:n};save()}
+  if(!state.introduction)setIntro(n)
   const z=get(),read=z.read.includes(n),[q,a,correct,why,hint]=questions[n-1],last=n===8,back=active();
   const main=$('#zeroView'),path=last?(back?'#home':'#1'):zurl(n+1);
   main.innerHTML=`<div class="zTop"><a href="#home">${icon('back')} Главная</a><span>Глава 00 · Введение в SQL</span><a href="#course">Оглавление ${icon('list')}</a></div>
     <div class="zLayout"><div class="zSide"><details id="zSections" ${matchMedia('(min-width: 961px)').matches?'open':''}><summary>Разделы введения <span>${n} / 8</span></summary><div class="zIndex">${links(n)}</div></details>
     <div class="zReadCount"><span>Прочитано · ${z.read.length} из 8</span><progress max="8" value="${z.read.length}" aria-label="Прочитано"></progress></div></div>
     <article class="zArticle"><div class="eye">Раздел ${unit(n)}</div><h1>${names[n-1]}</h1>
+    ${z.last===n?'':'<p class="minor" id="zPlace">Закладка на '+unit(z.last)+' · <button type="button" class="textbutton" id="zHere">Продолжить отсюда</button></p>'}
     ${blocks[n-1]()}
     <div class="zTest"><div class="eye">Проверка для себя · без оценки</div><h2 id="zQ">${q}</h2><div role="group" aria-labelledby="zQ">${a.map((answer,i)=>`<button type="button" data-zanswer="${i}" aria-pressed="false">${esc(answer)}</button>`).join('')}</div><div role="status" id="zFeedback"></div></div>
     <div class="zAdvance">
@@ -6580,9 +6749,12 @@ const zeroBook = (() => {
    feedback.textContent=(i===correct?'Верно. '+why:'Попробуйте ещё раз. '+hint);
    feedback.className=i===correct?'zRight':'zAgain'
   }
+  on('#zHere',()=>{setIntro(n);$('#zPlace').textContent='Закладка на '+unit(n)+'.'});
   if(z.answers[n]!==undefined)mark(z.answers[n]);
   options.forEach((b,i)=>b.onclick=()=>{z.answers[n]=i;mark(i);save()});
-  $('[data-znext]').onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&!read){z.read.push(n);save()}};
+  $('[data-znext]').onclick=e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   setIntro(last?n:n+1);
+   if(!read){z.read.push(n);save()}};
   $('#zPrint').onclick=()=>window.print();
   if(n===4)runner();
  }
@@ -6595,7 +6767,7 @@ const zeroBook = (() => {
   el.querySelectorAll('details').forEach(d=>d.open=true)
  }
  document.addEventListener('click',e=>{if(e.target.closest('[data-zlog]'))showLog()});
- return {primary,home,toc,viewLesson,active,print,known}
+ return {primary,home,toc,viewLesson,active,print,known,resume}
 })();
 
 // Операции с журналом SQL. Пустая запись новее старых форматов и не даёт им загрузиться снова.
@@ -6603,7 +6775,27 @@ function sqlPositionWritable(){
  return !conflict&&!mem&&(readLocal(key)||'')===saved
 }
 function downloadSQLJournal(){
- const copy={...state,sqlBookmark:cursor};
+ if(pendingSQL)return serialSQL(exportSQLJournal);
+ exportSQLJournal()
+}
+function exportSQLJournal(){
+ rememberPosition();
+ if(page&&!previewing)recordPlace();
+ const copy=cloneSQL(state);
+ // Обычно берём все уже принятые записи, даже если второе окно изменило
+ // свою задачу после нашего последнего сохранения. При конфликте спасаем
+ // именно местный черновик, не меняя общий журнал.
+ const raw=readLocal(key);
+ if(!conflict&&!mem&&raw&&(foreignSQL||raw!==saved))try{
+  const joined=JSON.parse(raw);
+  if(valid(joined)&&joined.sqlGeneration===state.sqlGeneration){
+   if(copy.course&&joined.course)joined.course.last=copy.course.last;
+   if(copy.introduction&&joined.introduction)joined.introduction.last=copy.introduction.last;
+   Object.assign(copy,joined)
+  }
+ }catch{}
+ copy.sqlBookmark=cursor;
+ copy.sqlPosition=copy.course?.last?positionFor(copy.course.last):null;
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(copy)],{type:'application/json'}));
  a.download='БАЗА_SQL_Журнал_'+Date.now()+'.json';
@@ -6629,6 +6821,7 @@ function sqlFreshJournal(scope){
 }
 function sqlClearPlaces(scope){
  const allPlaces=scope==='all'||scope==='restore';
+ localStorage.removeItem(readingKey);
  if(allPlaces||scope==='1'){
   historyPlaces.clear();cursor=null;
   localStorage.removeItem(placeKey)
@@ -6655,16 +6848,21 @@ function sqlClearPlaces(scope){
 }
 // Сначала заменяем одну запись, только после удачной записи меняем состояние страницы.
 function sqlReplaceJournal(next,scope,caption){
+ serialSQL(()=>replaceLocked(next,scope,caption))
+}
+function replaceLocked(next,scope,caption){
  const fail=message=>{
   const note=$('#sqlResetMessage')||$('#stateMsg');
   if(note){note.textContent=message;note.focus()}
  };
  const restoring=scope==='restore';
  const bookmark=restoring?next.sqlBookmark:null;
+ const point=restoring?next.sqlPosition:positionFor(next.course?.last);
+ delete next.sqlPosition;
  delete next.sqlBookmark;
- next.rev=Date.now()+':'+Math.random();
+ next.sqlGeneration=next.rev=newRevision();
  try{
-  if(conflict||(localStorage.getItem(key)||'')!==saved){
+  if(conflict||foreignSQL||(localStorage.getItem(key)||'')!==saved){
    fail('Записи изменились в другом окне. Скачайте копию текущего журнала, обновите страницу и проверьте записи. Изменения не применены.');
    return
   }
@@ -6675,21 +6873,22 @@ function sqlReplaceJournal(next,scope,caption){
   fail('Браузеру не удалось записать журнал. Проверьте свободное место и разрешения на сохранение. Прежние данные остались на месте.');
   return
  }
- state=next;
+ state=next;baseSQL=shownSQL=cloneSQL(state);foreignSQL=false;
  if(scrollFrame)cancelAnimationFrame(scrollFrame);
  if(posPending)cancelAnimationFrame(posPending);
  scrollFrame=posPending=0;readRoute='';page=0;view='home';jumpBack=false;nextPreview=false;previewing=false;jumpTo=0;openTopic=null;
  let note='';
- try{sqlClearPlaces(scope)}catch{note=' Браузер не позволил очистить часть закладок.'}
+ lastPoint=point||null;
+ try{sqlClearPlaces(scope);if(point)stashPosition(point)}catch{note=' Браузер не позволил очистить часть закладок.'}
  let route='home';
  if(restoring){
   if(bookmark&&Number.isInteger(bookmark.page)&&bookmark.page>=1&&bookmark.page<=6){
-   cursor={page:bookmark.page,task:typeof bookmark.task==='string'&&Object.hasOwn(tasks,bookmark.task)?bookmark.task:'',y:Number.isFinite(bookmark.y)?Math.max(0,bookmark.y):0}
+   cursor={page:bookmark.page,task:bookmark.task||'',y:bookmark.y,anchor:bookmark.anchor,off:bookmark.off}
   }else if(state.page>1||Object.keys(state.items).length||Object.keys(state.quiz).length){
    cursor={page:state.page,task:state.sub[state.page],y:0}
   }
   if(cursor)try{localStorage.setItem(placeKey,JSON.stringify(cursor))}catch{}
-  route=state.course?.last||cursor?.page||'home';
+  route=state.course?.last||cursor?.page||(state.introduction?'intro-'+state.introduction.last:'home');
   jumpBack=!!cursor&&!state.course?.last
  }
  if(scope==='all'||scope==='1'||restoring){
@@ -6700,15 +6899,18 @@ function sqlReplaceJournal(next,scope,caption){
   if(guide)guide.outerHTML=retailGuide(1);
   staticQ()
  }
- $('#panel').close();$('#body').replaceChildren();$('#printout').replaceChildren();warn('');
+ $('.sqlResetDone')?.remove();$('#panel').close();$('#body').replaceChildren();$('#printout').replaceChildren();warn('');
  history.replaceState(null,'','#'+route);
  show();
  const status=document.createElement('div');
  status.className='sqlResetDone wide';status.setAttribute('role','status');
  const close=document.createElement('button');close.type='button';close.textContent='Понятно';close.onclick=()=>status.remove();
  status.append(document.createTextNode(caption+note),close);
- $('.sqlResetDone')?.remove();$('#main').before(status);
- window.addEventListener('hashchange',()=>status.remove(),{once:true})
+ $('.sqlResetDone')?.remove();
+ // Уведомление перед уроком сдвинуло бы закладку на собственную высоту.
+ if(restoring&&scrollY>0){$('footer').before(status)}
+ else $('#main').before(status);
+
 }
 function restoreSQLJournal(value){
  sqlReplaceJournal(value,'restore','Журнал SQL восстановлен из копии.')

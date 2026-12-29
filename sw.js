@@ -1,6 +1,6 @@
 const scope=self.registration.scope;
 const prefix='baza-sql-course-'+scope+'-';
-const cacheName=prefix+'3.1.1-4c4ffa065b4e';
+const cacheName=prefix+'3.1.2-c6e692e9c442';
 const assets=['index.html','manifest.webmanifest','mark.svg','mark-192.png','mark-512.png'].map(x=>new URL(x,scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
