@@ -49,7 +49,7 @@ def start(page, url):
     page.goto(url)
     btn = page.locator("#topCTA .go")
     pos = btn.bounding_box()
-    require("Начать с введения" in btn.inner_text() and pos and pos["y"] >= 0
+    require("Начать самостоятельно" in btn.inner_text() and btn.get_attribute('href')=='#intro-1' and page.locator('#topCTA [data-tour-start]').is_visible() and pos and pos["y"] >= 0
             and pos["y"] + pos["height"] <= 640, "На первом экране нет начала")
     print("320×640, начало", pos, flush=True)
     btn.click()

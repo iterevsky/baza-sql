@@ -12,7 +12,7 @@ from journal import backup, restore, data, wait
 root=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parents[1]).resolve()
 old=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else root.parent/'3.1.1'
 digest=hashlib.sha256((root/'index.html').read_bytes()).hexdigest()
-cache='3.1.2-'+digest[:12]
+cache='3.2.0-'+digest[:12]
 errors=[]
 
 def go(h,sel):
@@ -34,7 +34,8 @@ def clip(button,field):
 
 def screens():
     routes={'home':'#topCTA .go','intro-3':'[data-znext="3"]','intro-4':'#zRun','intro-5':'[data-znext="5"]',
-            'course':'#findChapter','1':'#introquiz','c12':'#topic0','c12-2':'#sql','c25-4':'#predictRows'}
+            'course':'#findChapter','1':'#introquiz','c12':'#topic0','c12-2':'#sql','c25-4':'#predictRows','tasks':'#workSearch','3':'#sql','5':'#sql','c14-4':'#predictRows',
+            'practice':'#mixCode','free':'#freeSet','functions':'#fnQ','cards':'#fView h1','dictionary':'#findWord'}
     for w,h in [(320,640),(390,820),(768,1024),(1440,900)]:
         pg.set_viewport_size({'width':w,'height':h})
         for dark in [False,True]:
@@ -135,9 +136,16 @@ with sync_playwright() as pw,TemporaryDirectory() as d:
             pg.keyboard.press('Escape')
             swap(root,folder)
             pg.evaluate("async()=>{const r=await navigator.serviceWorker.ready;await r.update()}")
-            pg.wait_for_function('async suffix=>(await caches.keys()).some(x=>x.endsWith(suffix))',arg=cache)
+            from time import monotonic
+            deadline=monotonic()+90
+            while not pg.evaluate("""async suffix=>{
+              const r=await navigator.serviceWorker.ready, names=await caches.keys();
+              return names.length===1&&names[0].endsWith(suffix)&&r.active?.state==='activated'&&!r.installing&&!r.waiting
+            }""",cache):
+                require(monotonic()<deadline,'Обновление не завершилось')
+                pg.wait_for_timeout(120)
             pg.reload()
-            pg.wait_for_function("document.querySelector('footer').textContent.includes('3.1.2')")
+            pg.wait_for_function("document.querySelector('footer').textContent.includes('3.2.0')")
             require(pg.input_value('#sql')=='SELECT 8675309;' and pg.evaluate('scrollY')==508,'Локальное обновление')
             restore(pg,legacy)
             require(pg.url.endswith('#c12-2') and pg.input_value('#sql')=='SELECT 8675309;' and pg.evaluate('scrollY')==0,'Копия 3.1.1')

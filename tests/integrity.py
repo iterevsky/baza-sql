@@ -1,4 +1,4 @@
-"""Целостность 3.1.2 относительно фактического HTML 3.1.1."""
+"""Целостность 3.2.0 относительно фактического HTML 3.1.1."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -13,7 +13,8 @@ def check(ok,label):
     print('PASS',label)
 
 check(sha256(prev).hexdigest()=='4c4ffa065b4e2ca0740fda82223030909721095dac9a48597fae93117347a843','3.1.1')
-check('SQL · 3.1.2' in cur.decode() and ('3.1.2-'+digest[:12]) in (new/'sw.js').read_text(),digest)
+check(digest in (new/'sw.js').read_text(),'Полный хеш HTML в sw.js')
+check('SQL · 3.2.0' in cur.decode() and ('3.2.0-'+digest[:12]) in (new/'sw.js').read_text(),digest)
 for f in ('manifest.webmanifest','.nojekyll','mark.svg','mark-192.png','mark-512.png'):
     check((old/f).read_bytes()==(new/f).read_bytes(),f)
 for key in [b'<style>',b'<script type="application/json" id="lvPack">',b'const chapters=',b'const fresh=',b'const checks21=',b'const [banks3,quests3]=',b'const slice3=']:

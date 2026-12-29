@@ -141,6 +141,14 @@ def positions():
     restore(g,value)
     check(g.evaluate('scrollY')==508 and g.input_value('#sql')=='SELECT 8675309;','Восстановление поверх своей записи')
     print('SQL-02 • y508 до и после восстановления в том же профиле',p)
+    # Одинаковая координата на разных макетах может приходиться на разные блоки.
+    # Зафиксировать две реальные закладки — у начала данных и у поля ввода.
+    g.evaluate("scrollBy(0,document.querySelector('#sql').getBoundingClientRect().top-114)")
+    g.wait_for_timeout(280)
+    editor_pos=g.locator('#sql').bounding_box()['y']
+    editor_copy=backup(g)
+    ep=editor_copy['sqlPosition']
+    check(abs(ep['off']-editor_pos)<3 and ep['index']!=p['index'],('Закладка редактора',editor_pos,ep))
     g.context.close()
     g=profile()
     g.click('#theme')
@@ -181,9 +189,14 @@ def positions():
     g.context.close()
     g=profile(w=390,h=780)
     restore(g,value)
+    source=g.locator('#fContent .fSource').bounding_box()['y']
+    top=g.locator('.siteHeader').bounding_box()['height']+12
+    check(abs(source-max(p['off'],top))<3 and g.input_value('#sql')=='SELECT 8675309;',('Изменение ширины · данные',source,top,p))
+    print('SQL-02 • 1440 → 390, данные, поправка на шапку',p['off'],'→',source)
+    restore(g,editor_copy)
     y=g.locator('#sql').bounding_box()['y']
-    check(abs(y-p['off'])<3,('Изменение ширины',y,p))
-    print('SQL-02 • 1440 → 390, верх редактора',p['off'],'→',y)
+    check(abs(y-ep['off'])<3 and g.input_value('#sql')=='SELECT 8675309;',('Изменение ширины · редактор',y,ep))
+    print('SQL-02 • 1440 → 390, верх редактора',ep['off'],'→',y)
     g.context.close()
     return value
 
